@@ -237,6 +237,45 @@ html.anim [data-rv],html.anim [data-split]{visibility:hidden}
 @media (max-width:520px){.phone{right:-6px;width:30%}.base{margin:0 -12px}.price{font-size:56px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html.anim [data-rv],html.anim [data-split]{visibility:visible}}
 
+/* ===== v4: tarjetas apiladas ===== */
+.stack{display:flex;flex-direction:column;gap:28px}
+.scard{position:sticky;top:calc(100px + var(--i) * 22px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(520px,72vh);padding:clamp(28px,4vw,60px);border-radius:28px;background:var(--paper);border:1px solid var(--line);box-shadow:0 -10px 40px -20px rgba(21,23,30,.12);transform-origin:50% 0;will-change:transform}
+.scard.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.scard .n{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(56px,6vw,88px);line-height:1;color:var(--cobalt)}
+.scard.navy .n{color:var(--peri)}
+.scard h3{margin:22px 0 0;font-weight:400;font-size:clamp(32px,3.8vw,58px);line-height:1.02;letter-spacing:-.045em}
+.scard h3 .serif{color:var(--cobalt)}.scard.navy h3 .serif{color:var(--peri)}
+.scard p{margin:18px 0 0;font-size:18px;color:var(--mute)}.scard.navy p{color:var(--soft)}
+.sc-vis{display:flex;justify-content:center}
+.chat{width:min(100%,400px);background:#ECE5DD;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.45}
+.msg{max-width:84%;padding:11px 14px;border-radius:14px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg.me{align-self:flex-end;background:#D9FDD3;border-top-right-radius:4px}.msg.them{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.msg .lnk{display:block;margin-top:6px;color:#3446C8;text-decoration:underline;word-break:break-all}.msg.short{max-width:60%}
+.edits{width:min(100%,420px);display:flex;flex-direction:column;gap:10px}
+.ed{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px}
+.ed b{margin-left:auto;font-size:12px;font-weight:500;color:#1F7A4A;background:#DFF3E7;border-radius:999px;padding:4px 10px}
+.ed .dot{width:8px;height:8px;border-radius:50%;background:#1F7A4A}
+.ed.live .dot{background:var(--cobalt);animation:pl 1.4s ease-in-out infinite}.ed.live b{color:var(--cobalt);background:#E5E8FA}
+@keyframes pl{50%{transform:scale(1.6);opacity:.5}}
+.serp{width:min(100%,440px);background:#fff;color:var(--ink);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.serp .q{border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-size:15px;color:var(--mute)}
+.res{display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:12px;background:#F2F4FF;border:1px solid #D9DEFA;font-size:14px;color:var(--mute)}
+.res .url{font-size:12px;color:#1F7A4A}.res b{font-weight:500;font-size:17px;color:#1A0DAB}
+.res .pill{align-self:flex-start;margin-top:6px;font-size:12px;font-weight:500;background:var(--cobalt);color:#fff;border-radius:999px;padding:4px 10px}
+.res.dim{background:transparent;border-color:transparent;opacity:.45}
+@media (max-width:860px){.scard{grid-template-columns:1fr;min-height:0;top:calc(84px + var(--i) * 14px)}.sc-vis{justify-content:flex-start}}
+
+/* ===== v4: carrusel lateral en móvil ===== */
+.swipe{display:none;color:var(--cobalt);font-weight:500;white-space:nowrap}
+@media (max-width:1023px){
+ .hwrap{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:8px}.hwrap::-webkit-scrollbar{display:none}
+ .htrack{flex-direction:row!important;width:max-content!important;gap:16px!important;padding:0 clamp(20px,4vw,40px)!important}
+ .wcard,.wcta{width:min(84vw,560px)!important;scroll-snap-align:center}
+ .wcta{min-height:100%}
+ .swipe{display:inline}
+ .hprog{display:block!important;margin-top:28px}
+}
+
 /* ===== v3: portada oscura con WebGL ===== */
 .hero{position:relative;min-height:100vh;min-height:100svh;background:#0B0F1F;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:150px 0 56px;overflow:hidden;isolation:isolate}
 #gl{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
@@ -296,7 +335,7 @@ html.cur .cursor{display:block}html.cur,html.cur a,html.cur button,html.cur labe
 .wcta h3{margin:18px 0 0;font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1;letter-spacing:-.045em}.wcta h3 .serif{color:var(--peri)}.wcta p{color:var(--soft);margin:16px 0 0}
 .wcta .btn{align-self:flex-start}
 .hprog{margin-top:44px;height:1px;background:var(--line);position:relative}.hprog i{position:absolute;left:0;top:0;height:100%;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
-@media (max-width:1023px){.htrack{flex-direction:column;width:auto;gap:44px}.wcard,.wcta{width:100%}.hprog{display:none}}
+
 
 @media (max-width:860px){.hero{padding-bottom:40px}.cue{display:none}}
 @media (prefers-reduced-motion:reduce){.grain,.cue i::after{animation:none!important}html.pre #pre{display:none}}
@@ -358,38 +397,38 @@ html.cur .cursor{display:block}html.cur,html.cur a,html.cur button,html.cur labe
 </div>
 </div></section>
 
-<section class="sec" id="proceso"><div class="wrap">
-<div class="sec-head"><h2 class="h2" data-split>Ves tu web <span class="serif">antes</span> de decidir nada</h2><p class="lead" data-rv>Tres pasos, todo por WhatsApp. Sin reuniones, sin presupuestos a ciegas.</p></div>
-<div class="steps">
-<div class="card step" data-rv data-spot><div class="top"><span class="n">01</span><span class="tag">Demo · 24 h</span></div><div><h3>Te montamos la demo, gratis</h3><p>Déjanos el nombre de tu negocio y en 24 h te enviamos por WhatsApp el enlace privado con tu demo montada.</p></div></div>
-<div class="card step" data-rv data-spot><div class="top"><span class="n">02</span><span class="tag">Ajustes</span></div><div><h3>La ves en tu móvil</h3><p>Nos dices qué cambiar por WhatsApp y lo ajustamos. Si prefieres verlo en directo, una videollamada rápida.</p></div></div>
-<div class="card step navy" data-rv data-spot><div class="top"><span class="n">03</span><span class="tag">Lanzamiento · 7 días</span></div><div><h3>Publicada en 7 días</h3><p>Con tu dominio, en Google y lista para recibir llamadas, reservas y WhatsApp.</p></div></div>
-</div>
-</div></section>
-
-<section class="sec" id="sectores" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
-<div class="sec-head"><h2 class="h2" data-split>Pensadas para <span class="serif">tu</span> negocio</h2><p class="lead" data-rv>Cada sector necesita cosas distintas. Empezamos por lo que te trae clientes.</p></div>
-<div class="secs">
-<div class="card sector" data-rv data-spot><span class="chip c">Hostelería · + Reselia</span><h3>Restaurantes, bares y cafeterías</h3><p>Carta digital que actualizas al momento, reserva directa a un toque y tus reseñas de Google bien respondidas.</p><ul><li>Carta digital interactiva</li><li>Botón de reserva directa</li><li>Respuestas a reseñas con Reselia</li></ul></div>
-<div class="card sector" data-rv data-spot><span class="chip">Servicios</span><h3>Reformas, talleres y oficios</h3><p>Tus trabajos bien presentados y el presupuesto a un toque de WhatsApp.</p><ul><li>Galería de proyectos</li><li>Pedir presupuesto</li><li>Pueblos y zonas donde trabajas</li></ul></div>
-<div class="card sector" data-rv data-spot><span class="chip">Salud y belleza</span><h3>Clínicas y centros</h3><p>Tratamientos explicados con calma, equipo con cara y cita previa en un minuto.</p><ul><li>Fichas de tratamientos</li><li>Cita por formulario o WhatsApp</li><li>Textos legales al día</li></ul></div>
+<section class="sec stackwrap" id="proceso"><div class="wrap">
+<div class="sec-head"><h2 class="h2" data-split>Ves tu web <span class="serif">antes</span> de decidir nada</h2><p class="lead" data-rv>Tres pasos, todo por WhatsApp.</p></div>
+<div class="stack">
+<article class="scard" style="--i:0">
+<div class="sc-txt"><span class="n">01</span><h3>Nos dices tu negocio.<br><span class="serif">Te mandamos la demo.</span></h3><p>En 24 h, gratis, por WhatsApp.</p></div>
+<div class="sc-vis" aria-hidden="true"><div class="chat"><div class="msg me">Hola, tengo un bar en Jerez. ¿Me enseñáis cómo quedaría mi web?</div><div class="msg them">¡Claro! Aquí tienes tu demo privada:<span class="lnk">reselia.studio/demo/bar-la-plaza</span></div><div class="msg me short">¡Qué pasada! Me encanta.</div></div></div>
+</article>
+<article class="scard" style="--i:1">
+<div class="sc-txt"><span class="n">02</span><h3>La ves en tu móvil.<br><span class="serif">La ajustamos juntos.</span></h3><p>Pides cambios por WhatsApp y los ves al momento.</p></div>
+<div class="sc-vis" aria-hidden="true"><div class="edits"><div class="ed"><span class="dot"></span>Cambiar la foto principal<b>Hecho</b></div><div class="ed"><span class="dot"></span>Añadir el menú del día<b>Hecho</b></div><div class="ed"><span class="dot"></span>Botón de reservar más grande<b>Hecho</b></div><div class="ed live"><span class="dot"></span>Poner la carta de vinos<b>En curso</b></div></div></div>
+</article>
+<article class="scard navy" style="--i:2">
+<div class="sc-txt"><span class="n">03</span><h3>Publicada en 7 días.<br><span class="serif">Y en Google.</span></h3><p>Con tu dominio, lista para recibir llamadas y reservas.</p></div>
+<div class="sc-vis" aria-hidden="true"><div class="serp"><div class="q">bar de tapas en jerez</div><div class="res"><span class="url">barlaplaza.es</span><b>Bar La Plaza · Tapas y vinos en Jerez</b><span>Carta del día, reservas por WhatsApp y cómo llegar.</span><span class="pill">Tu web, aquí</span></div><div class="res dim"><span class="url">otro-bar.es</span><b>Otro bar de la zona</b><span>Sin web propia desde 2019…</span></div></div></div>
+</article>
 </div>
 </div></section>
 
 <section class="sec works" id="trabajos">
-<div class="wrap"><div class="sec-head"><h2 class="h2" data-split>Cada negocio, <span class="serif">su</span> web</h2><p class="lead" data-rv>Diseños de demostración para distintos sectores. Pasa el ratón por encima.</p></div></div>
+<div class="wrap"><div class="sec-head"><h2 class="h2" data-split>Cada negocio, <span class="serif">su</span> web</h2><p class="lead" data-rv>Conceptos de diseño por sector: así de distinta puede ser la tuya. <span class="swipe">Desliza →</span></p></div></div>
 <div class="hwrap" id="hwrap"><div class="htrack" id="htrack"><a class="wcard" href="#contacto" data-cursor="Ver demo">
-<div class="glw" style="background:#2A1E17"><img src="img/braseria-1024.webp" srcset="img/braseria-640.webp 640w, img/braseria-1024.webp 1024w, img/braseria-1440.webp 1440w" sizes="(min-width: 1024px) 62vw, 100vw" width="1440" height="900" alt="Web de demostración de Brasería El Mirador" loading="lazy" decoding="async"></div>
-<div class="wmeta"><span class="num">01</span><div><h3>Brasería El Mirador</h3><p>Restaurante y tapeo · Demo — Carta digital interactiva con pestañas y botón de reserva directa en cada pantalla.</p><div class="tags"><span>Carta digital</span><span>Reserva directa</span><span>Reselia</span></div></div><span class="arr" aria-hidden="true">↗</span></div>
+<div class="glw" style="background:#2A1E17"><img src="img/braseria-1024.webp" srcset="img/braseria-640.webp 640w, img/braseria-1024.webp 1024w, img/braseria-1440.webp 1440w" sizes="(min-width: 1024px) 62vw, 100vw" width="1440" height="900" alt="Concepto de web para Brasería El Mirador" loading="lazy" decoding="async"></div>
+<div class="wmeta"><span class="num">01</span><div><h3>Brasería El Mirador</h3><p>Restaurante y tapeo · Concepto — Carta digital interactiva con pestañas y botón de reserva directa en cada pantalla.</p><div class="tags"><span>Carta digital</span><span>Reserva directa</span><span>Reselia</span></div></div><span class="arr" aria-hidden="true">↗</span></div>
 </a><a class="wcard" href="#contacto" data-cursor="Ver demo">
-<div class="glw" style="background:#E8D3C6"><img src="img/reformas-1024.webp" srcset="img/reformas-640.webp 640w, img/reformas-1024.webp 1024w, img/reformas-1440.webp 1440w" sizes="(min-width: 1024px) 62vw, 100vw" width="1440" height="900" alt="Web de demostración de Reformas Darro" loading="lazy" decoding="async"></div>
-<div class="wmeta"><span class="num">02</span><div><h3>Reformas Darro</h3><p>Reformas integrales · Demo — Obras terminadas, presupuesto a un toque y un único responsable de obra.</p><div class="tags"><span>Galería de obras</span><span>Presupuesto</span></div></div><span class="arr" aria-hidden="true">↗</span></div>
+<div class="glw" style="background:#E8D3C6"><img src="img/reformas-1024.webp" srcset="img/reformas-640.webp 640w, img/reformas-1024.webp 1024w, img/reformas-1440.webp 1440w" sizes="(min-width: 1024px) 62vw, 100vw" width="1440" height="900" alt="Concepto de web para Reformas Darro" loading="lazy" decoding="async"></div>
+<div class="wmeta"><span class="num">02</span><div><h3>Reformas Darro</h3><p>Reformas integrales · Concepto — Obras terminadas, presupuesto a un toque y un único responsable de obra.</p><div class="tags"><span>Galería de obras</span><span>Presupuesto</span></div></div><span class="arr" aria-hidden="true">↗</span></div>
 </a><a class="wcard" href="#contacto" data-cursor="Ver demo">
-<div class="glw" style="background:#DCE3D2"><img src="img/jardines-1024.webp" srcset="img/jardines-640.webp 640w, img/jardines-1024.webp 1024w, img/jardines-1440.webp 1440w" sizes="(min-width: 1024px) 62vw, 100vw" width="1440" height="900" alt="Web de demostración de Jardines Guadalquivir" loading="lazy" decoding="async"></div>
-<div class="wmeta"><span class="num">03</span><div><h3>Jardines Guadalquivir</h3><p>Paisajismo · Demo — Jardines adaptados al calor del sur y visita gratuita en un formulario corto.</p><div class="tags"><span>Servicios</span><span>Visita gratuita</span></div></div><span class="arr" aria-hidden="true">↗</span></div>
+<div class="glw" style="background:#DCE3D2"><img src="img/jardines-1024.webp" srcset="img/jardines-640.webp 640w, img/jardines-1024.webp 1024w, img/jardines-1440.webp 1440w" sizes="(min-width: 1024px) 62vw, 100vw" width="1440" height="900" alt="Concepto de web para Jardines Guadalquivir" loading="lazy" decoding="async"></div>
+<div class="wmeta"><span class="num">03</span><div><h3>Jardines Guadalquivir</h3><p>Paisajismo · Concepto — Jardines adaptados al calor del sur y visita gratuita en un formulario corto.</p><div class="tags"><span>Servicios</span><span>Visita gratuita</span></div></div><span class="arr" aria-hidden="true">↗</span></div>
 </a><a class="wcard" href="#contacto" data-cursor="Ver demo">
-<div class="glw" style="background:#E4ECEA"><img src="img/clinica-1024.webp" srcset="img/clinica-640.webp 640w, img/clinica-1024.webp 1024w, img/clinica-1440.webp 1440w" sizes="(min-width: 1024px) 62vw, 100vw" width="1440" height="900" alt="Web de demostración de Clínica Dental Alba" loading="lazy" decoding="async"></div>
-<div class="wmeta"><span class="num">04</span><div><h3>Clínica Dental Alba</h3><p>Clínica dental · Demo — Tratamientos explicados con calma, próxima cita disponible y cita online.</p><div class="tags"><span>Cita online</span><span>Tratamientos</span></div></div><span class="arr" aria-hidden="true">↗</span></div>
+<div class="glw" style="background:#E4ECEA"><img src="img/clinica-1024.webp" srcset="img/clinica-640.webp 640w, img/clinica-1024.webp 1024w, img/clinica-1440.webp 1440w" sizes="(min-width: 1024px) 62vw, 100vw" width="1440" height="900" alt="Concepto de web para Clínica Dental Alba" loading="lazy" decoding="async"></div>
+<div class="wmeta"><span class="num">04</span><div><h3>Clínica Dental Alba</h3><p>Clínica dental · Concepto — Tratamientos explicados con calma, próxima cita disponible y cita online.</p><div class="tags"><span>Cita online</span><span>Tratamientos</span></div></div><span class="arr" aria-hidden="true">↗</span></div>
 </a><div class="wcard wcta"><div><span class="eyebrow" style="color:var(--peri)">Siguiente proyecto</span><h3>¿La próxima <span class="serif">es la tuya</span>?</h3><p>En 24 h tienes tu demo en el WhatsApp, gratis.</p></div><a class="btn btn-light btn-lg magnetic" href="#contacto">Quiero mi demo <span class="ar" aria-hidden="true">→</span></a></div></div></div>
 <div class="wrap"><div class="hprog" aria-hidden="true"><i id="hbar"></i></div></div>
 </section>
@@ -595,6 +634,13 @@ function dist(){return Math.max(0,tr.scrollWidth-innerWidth)}
 var tw=gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'#hwrap',start:'top 12%',end:function(){return '+='+dist()},pin:'#trabajos',pinSpacing:true,scrub:1,invalidateOnRefresh:true,
 onUpdate:function(s){gsap.set('#hbar',{scaleX:s.progress});var v=gsap.utils.clamp(-7,7,s.getVelocity()/-260);gsap.to('.wcard',{skewX:v,duration:.4,ease:'power3',overwrite:true});gsap.to('.wcard',{skewX:0,duration:.9,delay:.15,ease:'power3'})}}});
 return function(){gsap.set('.wcard',{clearProps:'transform'})}});
+
+
+// ---------- tarjetas apiladas: la anterior se aleja ----------
+var sc=gsap.utils.toArray('.scard');sc.forEach(function(c,i){if(i===sc.length-1)return;var nx=sc[i+1];
+gsap.to(c,{scale:.94,filter:'brightness(.97)',ease:'none',scrollTrigger:{trigger:nx,start:'top bottom',end:'top 120px',scrub:true}})});
+// ---------- barra de progreso del carrusel en móvil ----------
+mmq.add('(max-width: 1023px)',function(){var hw=d.getElementById('hwrap');function up(){var m=hw.scrollWidth-hw.clientWidth;gsap.set('#hbar',{scaleX:m>0?hw.scrollLeft/m:0})}hw.addEventListener('scroll',up,{passive:true});up();return function(){hw.removeEventListener('scroll',up)}});
 
 // ---------- distorsión líquida en las imágenes ----------
 if(fineP)(function(){
