@@ -225,6 +225,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
 footer .logo small{color:#B9C0AF}
 footer p{font-size:12px;color:#B9C0AF;max-width:520px}
 footer a{text-decoration:underline;text-underline-offset:3px}
+footer .wrap.mw{display:block}.made{display:flex;align-items:center;gap:22px;margin-top:54px;padding:26px 30px;border:1px solid rgba(233,230,221,.22);border-radius:22px;background:rgba(255,255,255,.04);text-decoration:none!important;color:#F5F0E8;transition:background .5s var(--ease),transform .5s var(--ease)}
+.made:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
+.made svg{width:64px;height:64px;flex:none}
+.made .t{display:flex;flex-direction:column;gap:6px;min-width:0}
+.made small{font:500 10.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#B9C0AF}
+.made b{font:500 clamp(24px,3vw,34px)/1.1 var(--serif)}
+.made b i{color:#AEB8F5}
+.made span.d{font-size:13.5px;color:#D5D8CC}
+.made .go{margin-left:auto;flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#F5F0E8;color:#1A2238;font-size:20px;transition:transform .5s var(--ease)}
+.made:hover .go{transform:translateX(5px)}
+@media (max-width:640px){.made{flex-wrap:wrap;padding:22px;gap:16px}.made svg{width:54px;height:54px}.made .go{margin-left:0}}
+
 
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.35);transform:scale(0);transition:transform .6s var(--ease)}
 .fab.show{transform:scale(1)}
@@ -354,6 +366,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <div><a href="#top" class="logo"><b>Flor de Vega</b><small>Atelier floral · Churriana de la Vega</small></a></div>
     <p>Fotos de dalias: vultilion (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener" target="_blank">CC BY 2.0</a>), recoloreadas. Resto de fotografías: <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a> (licencia Unsplash). Diseño: <a href="../../">Reselia Studio</a>. Web de demostración: el negocio es ficticio.</p>
   </div>
+  <div class="wrap mw"><a class="made" href="../../" title="Diseño web en Granada · Reselia Studio"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1.5" y="1.5" width="97" height="97" rx="26" fill="#1A2238" stroke="#AEB8F5" stroke-opacity=".35" stroke-width="3"/><path d="M33 74V27H52a15.5 15.5 0 0 1 0 31H33" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 58 67 75" fill="none" stroke="#AEB8F5" stroke-width="9" stroke-linecap="round"/><path d="M77 14Q77 25 88 25Q77 25 77 36Q77 25 66 25Q77 25 77 14Z" fill="#AEB8F5"/></svg><span class="t"><small>Web diseñada por</small><b>Reselia <i>Studio</i></b><span class="d">Diseño web en Granada y toda Andalucía. ¿Quieres una web así para tu negocio? Pide tu demo gratis.</span></span><span class="go" aria-hidden="true">→</span></a></div>
 </footer>
 
 <a class="fab" id="fab" aria-label="Escríbenos por WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3 29l6.6-2a13 13 0 0 0 6.4 1.6c7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1.2 1.2-3.8-.3-.4a10.4 10.4 0 0 1-1.7-5.7C5.2 10 10 5.3 16 5.3s10.8 4.7 10.8 10.5S22 26.3 16 26.3z"/></svg></a>
