@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Diseño web y reputación online para negocios y hostelería en Andalucía | Reselia Studio</title>
-<meta name="description" content="Webs a medida para restaurantes, bares y negocios locales de Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga y Sevilla. Demo gratis en 24 h por WhatsApp, 100 % online.">
+<meta name="description" content="Webs a medida para restaurantes, bares y negocios locales de Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga y Sevilla. Demo gratis en 48-72 h por WhatsApp, 100 % online.">
 <link rel="canonical" href="https://www.TU-DOMINIO.es/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#F6F4EF">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Reselia Studio">
 <meta property="og:title" content="Diseño web y reputación online para negocios y hostelería en Andalucía | Reselia Studio">
-<meta property="og:description" content="Webs a medida para restaurantes, bares y negocios locales de Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga y Sevilla. Demo gratis en 24 h por WhatsApp, 100 % online.">
+<meta property="og:description" content="Webs a medida para restaurantes, bares y negocios locales de Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga y Sevilla. Demo gratis en 48-72 h por WhatsApp, 100 % online.">
 <meta property="og:url" content="https://www.TU-DOMINIO.es/">
 <meta property="og:image" content="https://www.TU-DOMINIO.es/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -171,8 +171,8 @@ html.gsap .ticker .track{animation:none}
 
 /* andalucía */
 .prov{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.prov div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 24px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:background-color .4s var(--ease)}
-.prov div:hover{background:var(--paper)}
+.prov a{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 24px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;text-decoration:none;transition:background-color .4s var(--ease)}
+.prov a:hover{background:var(--paper)}.prov a:hover span{color:var(--cobalt)}
 .prov b{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1}
 .prov span{font-size:13px;color:var(--mute)}
 .remote{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
@@ -215,7 +215,7 @@ html.gsap .ticker .track{animation:none}
 .ft{background:#fff;border-top:1px solid var(--line)}
 .ft .in{padding:56px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;font-size:14px;color:var(--mute)}
 .ft a{color:var(--mute);text-decoration:none}.ft a:hover{color:var(--ink)}
-.ft .links{display:flex;flex-wrap:wrap;gap:20px}
+.ft .links{display:flex;flex-wrap:wrap;gap:20px}.cities-ft{flex-basis:100%;order:3;font-size:13px}.cities-ft a{text-decoration:underline;text-underline-offset:3px}
 .mbar{display:none}
 
 /* animación: estados iniciales solo si GSAP está activo */
@@ -265,15 +265,15 @@ html.anim [data-rv],html.anim [data-split]{visibility:hidden}
 .res.dim{background:transparent;border-color:transparent;opacity:.45}
 @media (max-width:860px){.scard{grid-template-columns:1fr;min-height:0;top:calc(84px + var(--i) * 14px)}.sc-vis{justify-content:flex-start}}
 
-/* ===== v4: carrusel lateral en móvil ===== */
-.swipe{display:none;color:var(--cobalt);font-weight:500;white-space:nowrap}
+/* ===== v5: carrusel lateral con scroll en móvil y tablet ===== */
+.swipe{color:var(--cobalt);font-weight:500;white-space:nowrap}
 @media (max-width:1023px){
- .hwrap{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:8px}.hwrap::-webkit-scrollbar{display:none}
- .htrack{flex-direction:row!important;width:max-content!important;gap:16px!important;padding:0 clamp(20px,4vw,40px)!important}
- .wcard,.wcta{width:min(84vw,560px)!important;scroll-snap-align:center}
- .wcta{min-height:100%}
- .swipe{display:inline}
- .hprog{display:block!important;margin-top:28px}
+ .htrack{gap:16px}
+ .wcard{width:min(80vw,620px)}
+ .wcta{width:min(80vw,520px)}
+ .wmeta{gap:14px;padding-top:16px}.wmeta .num{font-size:24px;min-width:28px}.wmeta p{font-size:14px;margin:6px 0 10px}
+ .wmeta .tags{display:none}
+ .hprog{margin-top:24px}
 }
 
 /* ===== v3: portada oscura con WebGL ===== */
@@ -340,7 +340,7 @@ html.cur .cursor{display:block}html.cur,html.cur a,html.cur button,html.cur labe
 @media (max-width:860px){.hero{padding-bottom:40px}.cue{display:none}}
 @media (prefers-reduced-motion:reduce){.grain,.cue i::after{animation:none!important}html.pre #pre{display:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://www.TU-DOMINIO.es/#agencia","name":"Reselia Studio","description":"Diseño web y reputación online para negocios y hostelería en Andalucía. Webs a medida, rápidas y preparadas para Google, con demo gratis en 24 horas por WhatsApp.","url":"https://www.TU-DOMINIO.es/","image":"https://www.TU-DOMINIO.es/img/og.jpg","logo":"https://www.TU-DOMINIO.es/favicon.svg","telephone":"+34722180111","priceRange":"€","address":{"@type":"PostalAddress","addressRegion":"Andalucía","addressCountry":"ES"},"areaServed":[{"@type":"AdministrativeArea","name":"Provincia de Almería"},{"@type":"AdministrativeArea","name":"Provincia de Cádiz"},{"@type":"AdministrativeArea","name":"Provincia de Córdoba"},{"@type":"AdministrativeArea","name":"Provincia de Granada"},{"@type":"AdministrativeArea","name":"Provincia de Huelva"},{"@type":"AdministrativeArea","name":"Provincia de Jaén"},{"@type":"AdministrativeArea","name":"Provincia de Málaga"},{"@type":"AdministrativeArea","name":"Provincia de Sevilla"},{"@type":"AdministrativeArea","name":"Andalucía"}],"availableChannel":[{"@type":"ServiceChannel","name":"WhatsApp","serviceUrl":"https://wa.me/34722180111"}],"knowsAbout":["diseño web","reputación online","reseñas de Google","SEO local","webs para restaurantes","carta digital","hostelería"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Planes de diseño web","itemListElement":[{"@type":"Offer","name":"Esencial","description":"Una página con todo lo importante para empezar a recibir clientes.","priceCurrency":"EUR","price":"29","priceSpecification":{"@type":"UnitPriceSpecification","price":"29","priceCurrency":"EUR","unitText":"mes","valueAddedTaxIncluded":false}},{"@type":"Offer","name":"Negocio","description":"Para negocios que quieren destacar en Google en su ciudad.","priceCurrency":"EUR","price":"45","priceSpecification":{"@type":"UnitPriceSpecification","price":"45","priceCurrency":"EUR","unitText":"mes","valueAddedTaxIncluded":false}},{"@type":"Offer","name":"Negocio + Reselia","description":"Tu web y tus reseñas de Google, en un solo plan.","priceCurrency":"EUR","price":"69","priceSpecification":{"@type":"UnitPriceSpecification","price":"69","priceCurrency":"EUR","unitText":"mes","valueAddedTaxIncluded":false}}]},"sameAs":["https://reselia.es/"]},{"@type":"WebSite","@id":"https://www.TU-DOMINIO.es/#web","url":"https://www.TU-DOMINIO.es/","name":"Reselia Studio","inLanguage":"es-ES","publisher":{"@id":"https://www.TU-DOMINIO.es/#agencia"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué pasa si ahora mismo solo tengo Instagram o un Linktree?","acceptedAnswer":{"@type":"Answer","text":"Es el punto de partida más habitual. Instagram está bien para enseñar el día a día, pero no aparece en Google cuando alguien busca tu sector en tu ciudad, y un Linktree no transmite confianza. Usamos tus fotos y publicaciones para montar la demo, y en la web enlazamos tu Instagram para que no pierdas seguidores."}},{"@type":"Question","name":"¿Cómo funciona la integración con las reseñas de Google y Reselia?","acceptedAnswer":{"@type":"Answer","text":"Tu web enlaza directamente a tu ficha de Google para que dejar una reseña cueste un toque. Con el plan Negocio + Reselia, cada reseña nueva te llega con una respuesta sugerida en segundos, revisada para no comprometerte legalmente; tú la lees y la publicas. Además tienes un código QR y un mensaje de WhatsApp listos para pedir reseñas a tus clientes."}},{"@type":"Question","name":"¿La demo tiene algún compromiso?","acceptedAnswer":{"@type":"Answer","text":"Ninguno. Te enviamos el enlace privado con tu demo y, si no te convence, no pagas nada y no volvemos a insistir."}},{"@type":"Question","name":"¿Trabajáis en toda Andalucía?","acceptedAnswer":{"@type":"Answer","text":"Sí. Trabajamos 100 % online con negocios de Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga y Sevilla. Todo se resuelve por WhatsApp y, si lo prefieres, con una videollamada rápida."}},{"@type":"Question","name":"¿Necesito tener fotos o textos preparados?","acceptedAnswer":{"@type":"Answer","text":"No. Nos basta con las fotos de tu móvil o de tus redes, y los textos los escribimos nosotros a partir de lo que nos cuentes por WhatsApp."}},{"@type":"Question","name":"¿El dominio es mío y puedo pedir cambios después?","acceptedAnswer":{"@type":"Answer","text":"Sí a las dos cosas. El dominio se registra a tu nombre y, si algún día te vas, te lo llevas. Los cambios del día a día (horarios, precios, carta, fotos nuevas) entran en la cuota: nos escribes por WhatsApp y listo."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://www.TU-DOMINIO.es/#agencia","name":"Reselia Studio","description":"Diseño web y reputación online para negocios y hostelería en Andalucía. Webs a medida, rápidas y preparadas para Google, con demo gratis en 48-72 horas por WhatsApp.","url":"https://www.TU-DOMINIO.es/","image":"https://www.TU-DOMINIO.es/img/og.jpg","logo":"https://www.TU-DOMINIO.es/favicon.svg","telephone":"+34722180111","priceRange":"€","address":{"@type":"PostalAddress","addressRegion":"Andalucía","addressCountry":"ES"},"areaServed":[{"@type":"AdministrativeArea","name":"Provincia de Almería"},{"@type":"AdministrativeArea","name":"Provincia de Cádiz"},{"@type":"AdministrativeArea","name":"Provincia de Córdoba"},{"@type":"AdministrativeArea","name":"Provincia de Granada"},{"@type":"AdministrativeArea","name":"Provincia de Huelva"},{"@type":"AdministrativeArea","name":"Provincia de Jaén"},{"@type":"AdministrativeArea","name":"Provincia de Málaga"},{"@type":"AdministrativeArea","name":"Provincia de Sevilla"},{"@type":"AdministrativeArea","name":"Andalucía"}],"availableChannel":[{"@type":"ServiceChannel","name":"WhatsApp","serviceUrl":"https://wa.me/34722180111"}],"knowsAbout":["diseño web","reputación online","reseñas de Google","SEO local","webs para restaurantes","carta digital","hostelería"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Planes de diseño web","itemListElement":[{"@type":"Offer","name":"Esencial","description":"Una página con todo lo importante para empezar a recibir clientes.","priceCurrency":"EUR","price":"29","priceSpecification":{"@type":"UnitPriceSpecification","price":"29","priceCurrency":"EUR","unitText":"mes","valueAddedTaxIncluded":false}},{"@type":"Offer","name":"Negocio","description":"Para negocios que quieren destacar en Google en su ciudad.","priceCurrency":"EUR","price":"45","priceSpecification":{"@type":"UnitPriceSpecification","price":"45","priceCurrency":"EUR","unitText":"mes","valueAddedTaxIncluded":false}},{"@type":"Offer","name":"Negocio + Reselia","description":"Tu web y tus reseñas de Google, en un solo plan.","priceCurrency":"EUR","price":"69","priceSpecification":{"@type":"UnitPriceSpecification","price":"69","priceCurrency":"EUR","unitText":"mes","valueAddedTaxIncluded":false}}]},"sameAs":["https://reselia.es/"]},{"@type":"WebSite","@id":"https://www.TU-DOMINIO.es/#web","url":"https://www.TU-DOMINIO.es/","name":"Reselia Studio","inLanguage":"es-ES","publisher":{"@id":"https://www.TU-DOMINIO.es/#agencia"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué pasa si ahora mismo solo tengo Instagram o un Linktree?","acceptedAnswer":{"@type":"Answer","text":"Es el punto de partida más habitual. Instagram está bien para enseñar el día a día, pero no aparece en Google cuando alguien busca tu sector en tu ciudad, y un Linktree no transmite confianza. Usamos tus fotos y publicaciones para montar la demo, y en la web enlazamos tu Instagram para que no pierdas seguidores."}},{"@type":"Question","name":"¿Cómo funciona la integración con las reseñas de Google y Reselia?","acceptedAnswer":{"@type":"Answer","text":"Tu web enlaza directamente a tu ficha de Google para que dejar una reseña cueste un toque. Con el plan Negocio + Reselia, cada reseña nueva te llega con una respuesta sugerida en segundos, revisada para no comprometerte legalmente; tú la lees y la publicas. Además tienes un código QR y un mensaje de WhatsApp listos para pedir reseñas a tus clientes."}},{"@type":"Question","name":"¿La demo tiene algún compromiso?","acceptedAnswer":{"@type":"Answer","text":"Ninguno. Te enviamos el enlace privado con tu demo y, si no te convence, no pagas nada y no volvemos a insistir."}},{"@type":"Question","name":"¿Trabajáis en toda Andalucía?","acceptedAnswer":{"@type":"Answer","text":"Sí. Trabajamos 100 % online con negocios de Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga y Sevilla. Todo se resuelve por WhatsApp y, si lo prefieres, con una videollamada rápida."}},{"@type":"Question","name":"¿Necesito tener fotos o textos preparados?","acceptedAnswer":{"@type":"Answer","text":"No. Nos basta con las fotos de tu móvil o de tus redes, y los textos los escribimos nosotros a partir de lo que nos cuentes por WhatsApp."}},{"@type":"Question","name":"¿El dominio es mío y puedo pedir cambios después?","acceptedAnswer":{"@type":"Answer","text":"Sí a las dos cosas. El dominio se registra a tu nombre y, si algún día te vas, te lo llevas. Los cambios del día a día (horarios, precios, carta, fotos nuevas) entran en la cuota: nos escribes por WhatsApp y listo."}}]}]}</script>
 </head>
 <body>
 <div id="pre" aria-hidden="true"><div class="pre-in"><span class="pre-logo">Reselia <span class="serif">Studio</span></span><span class="pre-cnt"><span id="cnt">0</span></span></div><div class="pre-bar"><i id="pbar"></i></div></div>
@@ -364,12 +364,12 @@ html.cur .cursor{display:block}html.cur,html.cur a,html.cur button,html.cur labe
 <span class="eyebrow" data-rv>Diseño web y reputación online · Andalucía</span>
 <h1 class="h1" data-split data-hero>Que te encuentren <span class="serif">antes</span> que a tu competencia.</h1>
 <div class="hero-row">
-<p data-rv>Webs a medida para restaurantes, bares y negocios locales de toda Andalucía. Déjanos el nombre de tu negocio y <b>en 24 h te enviamos por WhatsApp el enlace privado con tu demo montada</b>. Sin llamadas, sin compromiso.</p>
+<p data-rv>Webs a medida para restaurantes, bares y negocios locales de toda Andalucía. Déjanos el nombre de tu negocio y <b>en 48-72 h te enviamos por WhatsApp el enlace privado con tu demo montada</b>. Sin llamadas, sin compromiso.</p>
 <div class="ctas" data-rv><a class="btn btn-primary btn-lg magnetic" href="#contacto">Quiero ver mi demo <span class="ar" aria-hidden="true">→</span></a>
 <a class="btn btn-glass btn-lg magnetic" href="https://wa.me/34722180111?text=Hola%2C%20vengo%20de%20vuestra%20web.%20Tengo%20un%20negocio%20de%20%5Btipo%20de%20negocio%5D%20en%20%5Blocalidad%5D%20y%20me%20gustar%C3%ADa%20ver%20la%20demo%20gratis%20de%20mi%20web." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"></path></svg>WhatsApp</a></div>
 </div>
 <div class="facts">
-<div data-rv><b>24 h</b><span>tu demo, por WhatsApp</span></div>
+<div data-rv><b>48-72 h</b><span>tu demo, por WhatsApp</span></div>
 <div data-rv><b>7 días</b><span>de la demo a publicada</span></div>
 <div data-rv><b>100 % online</b><span>en las 8 provincias</span></div>
 <div data-rv><b>Desde 29 €</b><span>al mes, sin permanencia</span></div>
@@ -401,7 +401,7 @@ html.cur .cursor{display:block}html.cur,html.cur a,html.cur button,html.cur labe
 <div class="sec-head"><h2 class="h2" data-split>Ves tu web <span class="serif">antes</span> de decidir nada</h2><p class="lead" data-rv>Tres pasos, todo por WhatsApp.</p></div>
 <div class="stack">
 <article class="scard" style="--i:0">
-<div class="sc-txt"><span class="n">01</span><h3>Nos dices tu negocio.<br><span class="serif">Te mandamos la demo.</span></h3><p>En 24 h, gratis, por WhatsApp.</p></div>
+<div class="sc-txt"><span class="n">01</span><h3>Nos dices tu negocio.<br><span class="serif">Te mandamos la demo.</span></h3><p>En 48-72 h, gratis, por WhatsApp.</p></div>
 <div class="sc-vis" aria-hidden="true"><div class="chat"><div class="msg me">Hola, tengo un bar en Jerez. ¿Me enseñáis cómo quedaría mi web?</div><div class="msg them">¡Claro! Aquí tienes tu demo privada:<span class="lnk">reselia.studio/demo/bar-la-plaza</span></div><div class="msg me short">¡Qué pasada! Me encanta.</div></div></div>
 </article>
 <article class="scard" style="--i:1">
@@ -416,7 +416,7 @@ html.cur .cursor{display:block}html.cur,html.cur a,html.cur button,html.cur labe
 </div></section>
 
 <section class="sec works" id="trabajos">
-<div class="wrap"><div class="sec-head"><h2 class="h2" data-split>Cada negocio, <span class="serif">su</span> web</h2><p class="lead" data-rv>Conceptos de diseño por sector: así de distinta puede ser la tuya. <span class="swipe">Desliza →</span></p></div></div>
+<div class="wrap"><div class="sec-head"><h2 class="h2" data-split>Cada negocio, <span class="serif">su</span> web</h2><p class="lead" data-rv>Conceptos de diseño por sector: así de distinta puede ser la tuya. <span class="swipe">Sigue bajando →</span></p></div></div>
 <div class="hwrap" id="hwrap"><div class="htrack" id="htrack"><a class="wcard" href="#contacto" data-cursor="Ver demo">
 <div class="glw" style="background:#2A1E17"><img src="img/braseria-1024.webp" srcset="img/braseria-640.webp 640w, img/braseria-1024.webp 1024w, img/braseria-1440.webp 1440w" sizes="(min-width: 1024px) 62vw, 100vw" width="1440" height="900" alt="Concepto de web para Brasería El Mirador" loading="lazy" decoding="async"></div>
 <div class="wmeta"><span class="num">01</span><div><h3>Brasería El Mirador</h3><p>Restaurante y tapeo · Concepto — Carta digital interactiva con pestañas y botón de reserva directa en cada pantalla.</p><div class="tags"><span>Carta digital</span><span>Reserva directa</span><span>Reselia</span></div></div><span class="arr" aria-hidden="true">↗</span></div>
@@ -429,7 +429,7 @@ html.cur .cursor{display:block}html.cur,html.cur a,html.cur button,html.cur labe
 </a><a class="wcard" href="#contacto" data-cursor="Ver demo">
 <div class="glw" style="background:#E4ECEA"><img src="img/clinica-1024.webp" srcset="img/clinica-640.webp 640w, img/clinica-1024.webp 1024w, img/clinica-1440.webp 1440w" sizes="(min-width: 1024px) 62vw, 100vw" width="1440" height="900" alt="Concepto de web para Clínica Dental Alba" loading="lazy" decoding="async"></div>
 <div class="wmeta"><span class="num">04</span><div><h3>Clínica Dental Alba</h3><p>Clínica dental · Concepto — Tratamientos explicados con calma, próxima cita disponible y cita online.</p><div class="tags"><span>Cita online</span><span>Tratamientos</span></div></div><span class="arr" aria-hidden="true">↗</span></div>
-</a><div class="wcard wcta"><div><span class="eyebrow" style="color:var(--peri)">Siguiente proyecto</span><h3>¿La próxima <span class="serif">es la tuya</span>?</h3><p>En 24 h tienes tu demo en el WhatsApp, gratis.</p></div><a class="btn btn-light btn-lg magnetic" href="#contacto">Quiero mi demo <span class="ar" aria-hidden="true">→</span></a></div></div></div>
+</a><div class="wcard wcta"><div><span class="eyebrow" style="color:var(--peri)">Siguiente proyecto</span><h3>¿La próxima <span class="serif">es la tuya</span>?</h3><p>En 48-72 h tienes tu demo en el WhatsApp, gratis.</p></div><a class="btn btn-light btn-lg magnetic" href="#contacto">Quiero mi demo <span class="ar" aria-hidden="true">→</span></a></div></div></div>
 <div class="wrap"><div class="hprog" aria-hidden="true"><i id="hbar"></i></div></div>
 </section>
 
@@ -468,11 +468,11 @@ html.cur .cursor{display:block}html.cur,html.cur a,html.cur button,html.cur labe
 
 <section class="sec" id="andalucia" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
 <div class="sec-head"><h2 class="h2" data-split style="max-width:820px">Diseño web en <span class="serif" style="color:var(--cobalt)">toda Andalucía</span>, 100 % online</h2><p class="lead" data-rv>Da igual dónde esté tu negocio: lo resolvemos todo por WhatsApp y, si quieres, con una videollamada rápida.</p></div>
-<div class="prov"><div data-rv><b>Almería</b><span>WhatsApp · Videollamada</span></div><div data-rv><b>Cádiz</b><span>WhatsApp · Videollamada</span></div><div data-rv><b>Córdoba</b><span>WhatsApp · Videollamada</span></div><div data-rv><b>Granada</b><span>WhatsApp · Videollamada</span></div><div data-rv><b>Huelva</b><span>WhatsApp · Videollamada</span></div><div data-rv><b>Jaén</b><span>WhatsApp · Videollamada</span></div><div data-rv><b>Málaga</b><span>WhatsApp · Videollamada</span></div><div data-rv><b>Sevilla</b><span>WhatsApp · Videollamada</span></div></div>
+<div class="prov"><a data-rv href="diseno-web-almeria.html"><b>Almería</b><span>Diseño web en Almería →</span></a><a data-rv href="diseno-web-cadiz.html"><b>Cádiz</b><span>Diseño web en Cádiz →</span></a><a data-rv href="diseno-web-cordoba.html"><b>Córdoba</b><span>Diseño web en Córdoba →</span></a><a data-rv href="diseno-web-granada.html"><b>Granada</b><span>Diseño web en Granada →</span></a><a data-rv href="diseno-web-huelva.html"><b>Huelva</b><span>Diseño web en Huelva →</span></a><a data-rv href="diseno-web-jaen.html"><b>Jaén</b><span>Diseño web en Jaén →</span></a><a data-rv href="diseno-web-malaga.html"><b>Málaga</b><span>Diseño web en Málaga →</span></a><a data-rv href="diseno-web-sevilla.html"><b>Sevilla</b><span>Diseño web en Sevilla →</span></a></div>
 <div class="remote">
 <div data-rv><h3>Por WhatsApp</h3><p>Nos mandas el nombre de tu negocio y unas fotos. Ahí mismo recibes la demo y pides los cambios.</p></div>
 <div data-rv><h3>Videollamada rápida</h3><p>Solo si la prefieres: repasamos la web juntos en pocos minutos, sin desplazamientos.</p></div>
-<div data-rv><h3>Sin esperas</h3><p>Demo en 24 h y web publicada en 7 días, estés en la capital o en un pueblo.</p></div>
+<div data-rv><h3>Sin esperas</h3><p>Demo en 48-72 h y web publicada en 7 días, estés en la capital o en un pueblo.</p></div>
 </div>
 </div></section>
 
@@ -496,7 +496,7 @@ html.cur .cursor{display:block}html.cur,html.cur a,html.cur button,html.cur labe
 <section id="contacto" style="padding:0 0 32px"><div class="wrap">
 <div class="dark cta" data-rv style="border-radius:30px">
 <div><h2 class="h2" data-split>¿Vemos cómo quedaría <span class="serif">la tuya</span>?</h2>
-<p style="margin-top:24px">Déjanos el nombre de tu negocio y en 24 h te enviamos por WhatsApp el enlace privado con tu demo montada. Gratis y sin compromiso.</p></div>
+<p style="margin-top:24px">Déjanos el nombre de tu negocio y en 48-72 h te enviamos por WhatsApp el enlace privado con tu demo montada. Gratis y sin compromiso.</p></div>
 <form class="form" name="demo-gratis" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias.html">
 <input type="hidden" name="form-name" value="demo-gratis">
 <p class="hp"><label>No rellenes este campo <input name="bot-field"></label></p>
@@ -514,6 +514,7 @@ html.cur .cursor{display:block}html.cur,html.cur a,html.cur button,html.cur labe
 <footer class="ft"><div class="wrap in">
 <span class="logo" style="font-size:18px">Reselia <span class="serif" style="font-size:20px">Studio</span></span>
 <span>Diseño web y reputación online en Andalucía · Parte del ecosistema <a href="https://reselia.es/" target="_blank" rel="noopener" style="color:var(--ink)">Reselia ↗</a></span>
+<span class="cities-ft">Diseño web en <a href="diseno-web-almeria.html">Almería</a> · <a href="diseno-web-cadiz.html">Cádiz</a> · <a href="diseno-web-cordoba.html">Córdoba</a> · <a href="diseno-web-granada.html">Granada</a> · <a href="diseno-web-huelva.html">Huelva</a> · <a href="diseno-web-jaen.html">Jaén</a> · <a href="diseno-web-malaga.html">Málaga</a> · <a href="diseno-web-sevilla.html">Sevilla</a></span>
 <span class="links"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></span>
 </div></footer>
 <div class="mbar" aria-label="Contacto rápido"><a href="#contacto">Pide tu demo</a><a href="https://wa.me/34722180111?text=Hola%2C%20vengo%20de%20vuestra%20web.%20Tengo%20un%20negocio%20de%20%5Btipo%20de%20negocio%5D%20en%20%5Blocalidad%5D%20y%20me%20gustar%C3%ADa%20ver%20la%20demo%20gratis%20de%20mi%20web." target="_blank" rel="noopener">WhatsApp</a></div>
@@ -629,18 +630,16 @@ var hero=d.getElementById('inicio');function dk(){hdr.classList.toggle('dk',hero
 
 // ---------- galería horizontal fijada ----------
 var mmq=gsap.matchMedia();
-mmq.add('(min-width: 1024px)',function(){var tr=d.getElementById('htrack');
+mmq.add('(min-width: 1px)',function(){var tr=d.getElementById('htrack');
 function dist(){return Math.max(0,tr.scrollWidth-innerWidth)}
-var tw=gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'#hwrap',start:'top 12%',end:function(){return '+='+dist()},pin:'#trabajos',pinSpacing:true,scrub:1,invalidateOnRefresh:true,
+var tw=gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'#hwrap',start:function(){return innerWidth<1024?'center 52%':'top 12%'},end:function(){return '+='+dist()},pin:'#trabajos',pinSpacing:true,scrub:1,invalidateOnRefresh:true,
 onUpdate:function(s){gsap.set('#hbar',{scaleX:s.progress});var v=gsap.utils.clamp(-7,7,s.getVelocity()/-260);gsap.to('.wcard',{skewX:v,duration:.4,ease:'power3',overwrite:true});gsap.to('.wcard',{skewX:0,duration:.9,delay:.15,ease:'power3'})}}});
 return function(){gsap.set('.wcard',{clearProps:'transform'})}});
 
 
 // ---------- tarjetas apiladas: la anterior se aleja ----------
 var sc=gsap.utils.toArray('.scard');sc.forEach(function(c,i){if(i===sc.length-1)return;var nx=sc[i+1];
-gsap.to(c,{scale:.94,filter:'brightness(.97)',ease:'none',scrollTrigger:{trigger:nx,start:'top bottom',end:'top 120px',scrub:true}})});
-// ---------- barra de progreso del carrusel en móvil ----------
-mmq.add('(max-width: 1023px)',function(){var hw=d.getElementById('hwrap');function up(){var m=hw.scrollWidth-hw.clientWidth;gsap.set('#hbar',{scaleX:m>0?hw.scrollLeft/m:0})}hw.addEventListener('scroll',up,{passive:true});up();return function(){hw.removeEventListener('scroll',up)}});
+gsap.to(c,{scale:.96,ease:'none',scrollTrigger:{trigger:nx,start:'top bottom',end:'top 120px',scrub:true}})});
 
 // ---------- distorsión líquida en las imágenes ----------
 if(fineP)(function(){
