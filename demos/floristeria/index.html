@@ -203,7 +203,7 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .info{margin-top:44px;display:grid;gap:18px;font-size:14px}
 .info div{display:grid;grid-template-columns:110px 1fr;border-top:1px solid var(--line);padding-top:14px}
 .info b{font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);padding-top:3px}
-form{background:var(--paper);border-radius:6px;padding:42px;box-shadow:0 40px 80px -50px rgba(70,50,40,.35)}
+form{scroll-margin-top:88px;background:var(--paper);border-radius:6px;padding:42px;box-shadow:0 40px 80px -50px rgba(70,50,40,.35)}
 .f{position:relative;margin-bottom:24px}
 .f label{display:block;font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
 .f input,.f select,.f textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 0 12px;font-size:16px;outline:none;border-radius:0;transition:border-color .4s;-webkit-appearance:none;appearance:none}
@@ -479,8 +479,8 @@ sel.innerHTML = `<option value="">Elige tu ramo</option>` + BOUQUETS.map(b=>`<op
 grid.addEventListener("click",e=>{
   const b=e.target.closest(".want"); if(!b) return;
   sel.value=b.dataset.n; updatePreview();
-  $("#contacto").scrollIntoView({behavior:"smooth"});
-  setTimeout(()=>{sel.parentElement.classList.remove("flash");void sel.offsetWidth;sel.parentElement.classList.add("flash")},700);
+  $("#wa").scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(()=>{sel.parentElement.classList.remove("flash");void sel.offsetWidth;sel.parentElement.classList.add("flash")},900);
 });
 const today = new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
 $("#fFecha").min = today.toISOString().slice(0,10);
@@ -488,8 +488,8 @@ function fmtDate(v){ if(!v) return ""; const d=new Date(v+"T12:00"); return d.to
 function message(){
   const n=$("#fNombre").value.trim(), r=sel.value, o=$("#fOcasion").value, f=$("#fFecha").value, en=$("#fEntrega").value, t=$("#fTarjeta").value.trim();
   const b = BOUQUETS.find(x=>x.n===r);
-  let m = `Hola ${NEGOCIO}, ${n?`soy ${n}. `:""}`;
-  m += r==="personalizado" ? "Me gustaría encargar un ramo personalizado" : `Me gustaría encargar el ramo ${r||"[nombre del ramo]"}${b?` (${b.p} €)`:""}`;
+  let m = `Hola ${NEGOCIO}, ${n?`soy ${n}. Me`:"me"}`;
+  m += r==="personalizado" ? " gustaría encargar un ramo personalizado" : ` gustaría encargar el ramo ${r||"[nombre del ramo]"}${b?` (${b.p} €)`:""}`;
   const OCC={"Cumpleaños":"un cumpleaños","Aniversario":"un aniversario","San Valentín":"San Valentín","Boda":"una boda","Comunión o bautizo":"una comunión o bautizo","Funeral o condolencias":"un funeral","Nacimiento":"un nacimiento","Porque sí":"regalar porque sí"};
   if(o) m += ` para ${OCC[o]||o}`;
   if(f) m += `, para el ${fmtDate(f)}`;
