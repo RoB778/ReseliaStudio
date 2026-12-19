@@ -9,7 +9,8 @@
 <meta name="theme-color" content="#E8F2FD">
 <link rel="preload" href="fonts/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-70 -70 140 140'%3E%3Ccircle cx='-44' cy='-42' r='20' fill='%2317305E'/%3E%3Ccircle cx='44' cy='-42' r='20' fill='%2317305E'/%3E%3Cellipse rx='60' ry='54' fill='%23fff' stroke='%2317305E' stroke-width='6'/%3E%3Cellipse cx='-22' cy='-2' rx='13' ry='17' transform='rotate(30 -22 -2)' fill='%2317305E'/%3E%3Cellipse cx='22' cy='-2' rx='13' ry='17' transform='rotate(-30 22 -2)' fill='%2317305E'/%3E%3Cellipse cy='16' rx='8' ry='6' fill='%2317305E'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="img/logo-panda-kids.png">
+<link rel="apple-touch-icon" href="img/logo-panda-kids.png">
 <style>
 @font-face{font-family:"Fredoka";src:url(fonts/fredoka-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"Nunito";src:url(fonts/nunito-latin-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:swap}
@@ -44,8 +45,8 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;le
 .hd.on{background:rgba(255,252,247,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
 .hd .wrap{display:flex;align-items:center;gap:22px;height:74px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 24px/1 var(--display)}
-.logo svg{width:42px;height:42px;transition:transform .6s var(--ease)}
-.logo:hover svg{transform:rotate(-10deg) scale(1.06)}
+.logo .lg{width:44px;height:44px;border-radius:14px;box-shadow:0 6px 14px -8px rgba(1,120,180,.6);transition:transform .6s var(--ease)}
+.logo:hover .lg{transform:rotate(-8deg) scale(1.06)}
 .logo span{display:flex;flex-direction:column}
 .logo small{font:700 10px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .nav{display:flex;gap:6px;margin-left:auto}
@@ -105,7 +106,7 @@ section{padding:96px 0}
 .head p{color:var(--muted);max-width:30em;margin:0}
 
 /* categories */
-.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .cat-c{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1.12;padding:20px;border:0;border-radius:var(--r);background:var(--bg);text-align:left;overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
 .cat-c:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 24px 40px -24px rgba(23,48,94,.45)}
 .cat-c>span{position:relative;z-index:1}
@@ -128,6 +129,7 @@ section{padding:96px 0}
 .card{opacity:0;animation:up .7s var(--ease) forwards;animation-delay:calc(var(--i) * 55ms)}
 .pic{position:relative;display:block;width:100%;aspect-ratio:1/1.08;padding:0;border:0;border-radius:var(--r);background:var(--bg);overflow:hidden}
 .pic svg{width:86%;margin:7% auto 0;transition:transform .7s var(--ease)}
+img.ph.mul{mix-blend-mode:multiply;filter:none!important}
 .pic img.ph{width:72%;height:78%;object-fit:contain;margin:13% auto 0;filter:drop-shadow(0 14px 14px rgba(23,48,94,.18));transition:transform .7s var(--ease)}
 .card:hover .pic img.ph{transform:translateY(-6px) rotate(-2deg) scale(1.03)}
 .qv-pic img.ph{width:100%;max-width:330px;max-height:52vh;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(23,48,94,.2))}
@@ -325,7 +327,7 @@ footer .wrap.mw{display:block}
   .wrap{width:min(1200px,100% - 32px)}
   .hd .wrap{height:66px}
   .hero{margin-top:-66px}
-  .logo{font-size:21px}.logo svg{width:38px;height:38px}
+  .logo{font-size:21px}.logo .lg{width:40px;height:40px}
   .grid{grid-template-columns:repeat(2,1fr);gap:14px}
   .card h3{font-size:16.5px}
   .card .meta b{font-size:16.5px}
@@ -370,7 +372,7 @@ footer .wrap.mw{display:block}
 <header class="hd" id="hd">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Panda Kids, inicio">
-      <svg viewBox="-70 -70 140 140" aria-hidden="true"><circle class="k" cx="-44" cy="-42" r="20" fill="#17305E"/><circle class="k" cx="44" cy="-42" r="20" fill="#17305E"/><ellipse rx="60" ry="54" fill="#fff" stroke="#17305E" stroke-width="5"/><ellipse cx="-22" cy="-2" rx="13" ry="17" transform="rotate(30 -22 -2)" fill="#17305E"/><ellipse cx="22" cy="-2" rx="13" ry="17" transform="rotate(-30 22 -2)" fill="#17305E"/><circle cx="-20" cy="-4" r="4.5" fill="#fff"/><circle cx="20" cy="-4" r="4.5" fill="#fff"/><ellipse cy="16" rx="8" ry="6" fill="#17305E"/><path d="M-9 26q9 7 9-2q0 9 9 2" fill="none" stroke="#17305E" stroke-width="3.5" stroke-linecap="round"/><circle cx="-36" cy="18" r="7" fill="#FFB8A3" opacity=".8"/><circle cx="36" cy="18" r="7" fill="#FFB8A3" opacity=".8"/></svg>
+      <img class="lg" src="img/logo-panda-kids.webp" alt="" width="42" height="42">
       <span>Panda Kids<small>Moda infantil</small></span>
     </a>
     <nav class="nav" aria-label="Principal">
@@ -389,7 +391,7 @@ footer .wrap.mw{display:block}
     <div>
       <span class="eyebrow in">Churriana de la Vega · Granada</span>
       <h1 class="in">Ropa bonita para <em>crecer feliz<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 Q80 2 150 10 T296 8"/></svg></em></h1>
-      <p class="lead in">Bodies, petos, vestidos y sudaderas para bebés y peques. Elige en la web, resérvalo por WhatsApp y recógelo en la tienda. Sin pagar nada online.</p>
+      <p class="lead in">Mochilas con su nombre bordado, detalles hechos a mano y ropa para bebés y peques. Elige en la web, resérvalo por WhatsApp y recógelo en la tienda. Sin pagar nada online.</p>
       <div class="cta in">
         <a class="btn" href="#catalogo">Ver el catálogo</a>
         <a class="btn ghost" href="#como">¿Cómo funciona?</a>
@@ -428,7 +430,7 @@ footer .wrap.mw{display:block}
       </label>
     </div>
     <div class="grid" id="grid" aria-live="polite"></div>
-    <p class="note-demo">Precios de ejemplo. Las mochilas son fotos reales del taller; el resto son ilustraciones que se sustituirán por fotos de la tienda.</p>
+    <p class="note-demo">Precios de ejemplo. Los productos con foto son reales del taller; las ilustraciones se sustituirán por fotos de la tienda.</p>
   </div>
 </section>
 
@@ -493,7 +495,7 @@ footer .wrap.mw{display:block}
   <div class="wrap mw">
     <div class="top">
       <a class="logo" href="#top" aria-label="Panda Kids, inicio">
-        <svg viewBox="-70 -70 140 140" aria-hidden="true"><circle cx="-44" cy="-42" r="20" fill="#AEC8F2"/><circle cx="44" cy="-42" r="20" fill="#AEC8F2"/><ellipse rx="60" ry="54" fill="#fff"/><ellipse cx="-22" cy="-2" rx="13" ry="17" transform="rotate(30 -22 -2)" fill="#17305E"/><ellipse cx="22" cy="-2" rx="13" ry="17" transform="rotate(-30 22 -2)" fill="#17305E"/><circle cx="-20" cy="-4" r="4.5" fill="#fff"/><circle cx="20" cy="-4" r="4.5" fill="#fff"/><ellipse cy="16" rx="8" ry="6" fill="#17305E"/></svg>
+        <img class="lg" src="img/logo-panda-kids.webp" alt="" width="42" height="42">
         <span>Panda Kids<small>Moda infantil · Churriana de la Vega</small></span>
       </a>
       <nav aria-label="Pie"><a href="#catalogo">Catálogo</a><a href="#regalo">Canastillas</a><a href="#como">Cómo reservar</a><a href="#visita">Visítanos</a></nav>
@@ -516,7 +518,7 @@ footer .wrap.mw{display:block}
       <p class="desc" id="qvD"></p>
       <p class="lbl"><span>Talla</span><a id="qvHelp" target="_blank" rel="noopener">¿Qué talla elijo?</a></p>
       <div class="sizes" id="qvS"></div>
-      <div class="pers" id="qvPers" hidden><p class="lbl"><span>Nombre a bordar</span></p><input id="qvName" maxlength="14" placeholder="Ej.: Lucía" autocomplete="off"><small>Hasta 14 letras. Te confirmamos el color del bordado por WhatsApp.</small></div>
+      <div class="pers" id="qvPers" hidden><p class="lbl"><span id="qvPL">Nombre a bordar</span></p><input id="qvName" maxlength="14" placeholder="Ej.: Lucía" autocomplete="off"><small id="qvPH">Hasta 14 letras.</small></div>
       <p class="err" id="qvErr" role="alert"></p>
       <div class="buy">
         <div class="qty" aria-label="Cantidad"><button id="qMinus" aria-label="Quitar una">−</button><span id="qN">1</span><button id="qPlus" aria-label="Añadir una">+</button></div>
@@ -638,11 +640,23 @@ function garment(t, c, shadow = true){
   return defs + sh + s;
 }
 const svg = (inner, vb = "0 0 200 200") => `<svg viewBox="${vb}" aria-hidden="true" focusable="false">${inner}</svg>`;
-const art = (p, shadow = true) => p.img ? `<img class="ph" src="${p.img}" alt="${p.n}" loading="lazy" decoding="async">` : svg(garment(p.t, p.c, shadow));
+const art = (p, shadow = true) => p.img ? `<img class="ph${p.mul ? " mul" : ""}" src="${p.img}" alt="${p.n}" loading="lazy" decoding="async">` : svg(garment(p.t, p.c, shadow));
 
 /* ---------- Datos (precios de ejemplo) ---------- */
-const CATS = {recien:"Recién nacido", bebe:"Bebé", nina:"Niña", nino:"Niño", acc:"Accesorios"};
+const CATS = {pers:"Con su nombre", recien:"Recién nacido", bebe:"Bebé", nina:"Niña", nino:"Niño", acc:"Accesorios"};
 const PRODUCTS = [
+  {id:"mochila-alma", n:"Mochila personalizada · Tropical", d:"Frontal negro con el nombre bordado en rosa y bolsillo de tela tropical en azules y verdes. Hecha a mano.", img:"img/mochila-alma.webp", c:{b:"#1E1E24",b2:"#F2B8DA",b3:"#4C8FD8"}, bg:"#EAF1FB", cat:["pers","acc"], p:29.9, s:["Infantil"], tag:"Con su nombre", pers:true},
+  {id:"mochila-carla", n:"Mochila personalizada · Marinera", d:"Frontal beige con el nombre bordado en rosa y bolsillo de tela blanca con motivos marineros. Hecha a mano.", img:"img/mochila-carla.webp", c:{b:"#E9DCC4",b2:"#F2B8DA",b3:"#BFD9F0"}, bg:"#FCEEF3", cat:["pers","acc"], p:29.9, s:["Infantil"], tag:"Con su nombre", pers:true},
+  {id:"mochila-chloe", n:"Mochila personalizada · Lila", d:"Frontal beige con el nombre bordado en lila, ribete morado y bolsillo de tela con flores y mariposas. Hecha a mano.", img:"img/mochila-chloe.webp", c:{b:"#E9DCC4",b2:"#A779D6",b3:"#F6E3C9"}, bg:"#F1EAFB", cat:["pers","acc"], p:29.9, s:["Infantil"], tag:"Con su nombre", pers:true},
+  {id:"mochila-olaia", n:"Mochila personalizada · Mariposas", d:"Nombre bordado en lila sobre frontal beige y bolsillo de tela con mariposas en tonos suaves. Hecha a mano.", img:"img/mochila-olaia.webp", c:{b:"#E9DCC4",b2:"#B48ADF",b3:"#F7D9B8"}, bg:"#F6EEFA", cat:["pers","acc"], p:29.9, s:["Infantil"], tag:"Con su nombre", pers:true},
+  {id:"mochila-fernando", n:"Mochila personalizada · Verde", d:"Frontal claro con el nombre bordado en verde, ribete de zigzag verde y bolsillo de tela ilustrada. Hecha a mano.", img:"img/mochila-fernando.webp", c:{b:"#F3EFE6",b2:"#3F8F4E",b3:"#E8D9A8"}, bg:"#EAF5EC", cat:["pers","acc"], p:29.9, s:["Infantil"], tag:"Con su nombre", pers:true},
+  {id:"mochila-damian", n:"Mochila personalizada · Azul cielo", d:"Mochila infantil hecha a mano en el taller, con el nombre bordado en azul y bolsillo delantero de tela estampada. Ribete de zigzag a juego.", img:"img/mochila-damian.webp", c:{b:"#E9DCC4",b2:"#2E8BD8",b3:"#8CC9EC"}, bg:"#E5F2FB", cat:["pers","acc"], p:29.9, s:["Infantil"], tag:"Con su nombre", pers:true},
+  {id:"mochila-azul", n:"Mochila personalizada · Arcoíris", d:"Mochila infantil hecha a mano con nombre bordado en fucsia, bolsillo de tela azul con arcoíris y asas de tela a juego.", img:"img/mochila-azul.webp", c:{b:"#8CC9EC",b2:"#E6227E",b3:"#1E1E24"}, bg:"#E5F2FB", cat:["pers","acc"], p:29.9, s:["Infantil"], tag:"Con su nombre", pers:true},
+  {id:"mochila-amarilla", n:"Mochila personalizada · Amarilla", d:"Mochila infantil hecha a mano con el nombre bordado en rojo y bolsillo delantero de tela amarilla estampada. Ribete de zigzag a juego con el bordado.", img:"img/mochila-amarilla.webp", c:{b:"#F7D34A",b2:"#D3263A",b3:"#1E1E24"}, bg:"#FFF5D6", cat:["pers","acc"], p:29.9, s:["Infantil"], tag:"Con su nombre", pers:true},
+  {id:"mochila-rosa", n:"Mochila personalizada · Corazones", d:"Mochila infantil hecha a mano con nombre bordado en fucsia y bolsillo de tela rosa con corazones y flores.", img:"img/mochila-rosa.webp", c:{b:"#F2B8DA",b2:"#E6227E",b3:"#1E1E24"}, bg:"#FBEAF3", cat:["pers","acc"], p:29.9, s:["Infantil"], tag:"Con su nombre", pers:true},
+  {id:"chupetero", n:"Chupetero con su nombre", cat:["pers","recien","acc"], d:"Cadena para el chupete hecha a mano con bolitas de silicona, letras con su nombre, pinza y una pieza decorativa a elegir.", p:14.9, img:"img/chupetero-nombre.webp", c:{b:"#F5D85E",b2:"#8B5A2B",b3:"#FFFFFF"}, bg:"#FFF6DA", s:["Talla única"], tag:"Con su nombre", pers:true, pl:"Nombre para las letras", ph:"Hasta 14 letras. Te enseñamos los colores de bolitas por WhatsApp.", ag:"Hecho a mano · con su nombre"},
+  {id:"llavero", n:"Llavero tirador con nombre", cat:["pers","acc"], d:"Llavero de cuerda con cuentas de colores y las letras de su nombre. Para colgar de la mochila y reconocerla a la primera.", p:6.9, img:"img/llaveros-nombre.webp", c:{b:"#B48ADF",b2:"#4FA3E8",b3:"#F28CB8"}, bg:"#F1EAFB", s:["Talla única"], tag:"Con su nombre", pers:true, pl:"Nombre para el llavero", ph:"Hasta 14 letras. Dinos los colores que le gustan en la nota.", ag:"Ideal para la vuelta al cole"},
+  {id:"sujetachupetes-mono", n:"Sonajero mordedor Monito", cat:["recien","acc"], d:"Mordedor de ganchillo con forma de mono, aro de madera natural y cadenita con pinza para el chupete. Hecho a mano.", p:16.9, img:"img/sujetachupetes-mono.webp", mul:true, c:{b:"#E77F24",b2:"#FFFFFF",b3:"#E8D2AE"}, bg:"#FFF1E4", s:["Talla única"], tag:"Hecho a mano"},
   {id:"body-nube", n:"Body Nube", cat:["recien","bebe"], d:"Body de manga larga en algodón suave, con corchetes abajo para cambiar el pañal en un momento.", p:12.9, t:"body", c:{b:"#BFD9F7",k:"#3E6FB8",pat:"dots",pc:"#fff"}, bg:"#EEF5FD", s:["0-1 m","1-3 m","3-6 m","6-9 m","9-12 m"], tag:"Más vendido"},
   {id:"peto-osito", n:"Peto Osito", cat:["bebe"], d:"Peto de pana fina con bolsillo delantero y tirantes ajustables. Calentito y muy cómodo para gatear.", p:24.9, t:"peto", c:{b:"#F2C46B",k:"#A8771F",a:"#fff"}, bg:"#FFF5DD", s:["6-12 m","12-18 m","18-24 m"], tag:"Nuevo"},
   {id:"vestido-margarita", n:"Vestido Margarita", cat:["nina"], d:"Vestido de punto con lazo en la cintura y mangas abullonadas. Para fiestas y domingos.", p:29.9, t:"dress", c:{b:"#F7C3CC",k:"#C2566B",pat:"dots",pc:"#FFF3D6",a:"#FFD36E"}, bg:"#FDECEF", s:["2 años","3 años","4 años","5 años","6 años"]},
@@ -654,9 +668,6 @@ const PRODUCTS = [
   {id:"patucos", n:"Patucos de lana", cat:["recien","acc"], d:"Patucos tejidos con lazo, suaves y calentitos. Un regalo de nacimiento que siempre acierta.", p:11.9, t:"booties", c:{b:"#CFE3F8",k:"#4F7FC0",b2:"#E6F0FC",pat:"rib",pc:"#fff",a:"#FFD36E"}, bg:"#F0F6FD", s:["0-6 m"]},
   {id:"baberos", n:"Baberos muselina (2)", cat:["recien","acc"], d:"Pack de dos baberos de muselina de algodón, absorbentes y con cierre de corchete.", p:8.9, t:"bib", c:{b:"#A9CBF0",k:"#3E6FB8",pat:"stars",pc:"#fff"}, bg:"#EAF3FD", s:["Talla única"]},
   {id:"conjunto-verano", n:"Conjunto Limón", cat:["nina","nino"], d:"Camiseta de cuadros vichy y pantalón corto a juego. Fresco para el buen tiempo.", p:19.9, t:"set", c:{b:"#FFE9A8",k:"#B8902A",pat:"check",pc:"#F2C14E",b2:"#8DB8EE"}, bg:"#FFF8E3", s:["2 años","3 años","4 años","5 años","6 años"]},
-  {id:"mochila-amarilla", n:"Mochila personalizada · Amarilla", cat:["acc"], d:"Mochila infantil hecha a mano en el taller, con el nombre bordado y bolsillo delantero de tela estampada. Ribete de zigzag a juego con el bordado.", p:29.9, img:"img/mochila-amarilla.webp", c:{b:"#F7D34A",b2:"#D3263A",b3:"#1E1E24"}, bg:"#FFF5D6", s:["Infantil"], tag:"Con su nombre", pers:true},
-  {id:"mochila-azul", n:"Mochila personalizada · Azul", cat:["acc"], d:"Mochila infantil hecha a mano con nombre bordado, bolsillo de tela azul con arcoíris y asas de tela a juego.", p:29.9, img:"img/mochila-azul.webp", c:{b:"#8CC9EC",b2:"#E6227E",b3:"#1E1E24"}, bg:"#E5F2FB", s:["Infantil"], tag:"Con su nombre", pers:true},
-  {id:"mochila-rosa", n:"Mochila personalizada · Rosa", cat:["acc"], d:"Mochila infantil hecha a mano con nombre bordado y bolsillo de tela rosa con corazones y flores.", p:29.9, img:"img/mochila-rosa.webp", c:{b:"#F2B8DA",b2:"#E6227E",b3:"#1E1E24"}, bg:"#FBEAF3", s:["Infantil"], tag:"Con su nombre", pers:true},
   {id:"calcetines", n:"Calcetines (3 pares)", cat:["acc","bebe","recien"], d:"Tres pares de calcetines de algodón con puño canalé y antideslizante en la planta.", p:7.9, t:"socks", c:{b:"#8DB8EE",b2:"#FFD36E",b3:"#F7C3CC",k:"#3E6FB8"}, bg:"#EEF5FD", s:["0-6 m","6-12 m","1-2 años","3-4 años"]}
 ];
 const byId = id => PRODUCTS.find(p => p.id === id);
@@ -690,14 +701,14 @@ const swatches = p => [p.c.b, p.c.b2, p.c.b3, p.c.pc].filter((x, i, a) => x && a
 })();
 
 /* ---------- Marquesina ---------- */
-const STRIP = ["Reserva por WhatsApp", "Pagas al recoger", "Te aconsejamos la talla", "Canastillas para recién nacido", "Envoltorio de regalo", "Tienda de barrio en Churriana"];
+const STRIP = ["Mochilas con su nombre bordado", "Hecho a mano en el taller", "Reserva por WhatsApp", "Pagas al recoger", "Te aconsejamos la talla", "Canastillas para recién nacido", "Envoltorio de regalo", "Tienda de barrio en Churriana"];
 $("#strip").innerHTML = [...STRIP, ...STRIP].map(t => `<span>${t}</span>`).join("");
 
 /* ---------- Categorías ---------- */
-const CAT_ART = {recien:["patucos","#EEF5FD"], bebe:["peto-osito","#FFF5DD"], nina:["vestido-margarita","#FDECEF"], nino:["sudadera-panda","#DCE8FA"], acc:["mochila-azul","#E5F2FB"]};
+const CAT_ART = {recien:["patucos","#EEF5FD"], bebe:["peto-osito","#FFF5DD"], nina:["vestido-margarita","#FDECEF"], nino:["sudadera-panda","#DCE8FA"], acc:["chupetero","#FFF6DA"], pers:["mochila-alma","#EAF1FB"]};
 $("#cats").innerHTML = Object.entries(CATS).map(([k, v]) => { const p = byId(CAT_ART[k][0]);
   const n = PRODUCTS.filter(x => x.cat.includes(k)).length;
-  return `<button class="cat-c" style="--bg:${CAT_ART[k][1]}" data-cat="${k}"><span><b>${v}</b><br><small>${n} ${k === "acc" ? "productos" : "prendas"}</small></span>${art(p, false)}</button>`; }).join("");
+  return `<button class="cat-c" style="--bg:${CAT_ART[k][1]}" data-cat="${k}"><span><b>${v}</b><br><small>${n} ${k === "acc" || k === "pers" ? "productos" : "prendas"}</small></span>${art(p, false)}</button>`; }).join("");
 document.querySelectorAll(".cat-c").forEach(b => b.addEventListener("click", () => { setFilter(b.dataset.cat); $("#catalogo").scrollIntoView({behavior:"smooth"}); }));
 
 /* ---------- Catálogo ---------- */
@@ -714,7 +725,7 @@ function renderGrid(){
   $("#grid").innerHTML = list.map((p, i) => `<article class="card" style="--i:${i}">
     <button class="pic" style="--bg:${p.bg}" data-open="${p.id}" aria-label="Ver ${p.n}">${p.tag ? `<span class="tag${p.pers ? " alt" : ""}">${p.tag}</span>` : ""}${art(p)}<span class="quick">${p.pers ? "Personalizar" : "Elegir talla"}</span></button>
     <div class="info"><h3>${p.n}</h3><div class="meta"><b>${eur(p.p)}</b><span class="sw">${swatches(p).map(c => `<i style="background:${c}"></i>`).join("")}</span></div>
-    <span class="ag">${p.pers ? "Hecha a mano · con su nombre" : p.s.length > 1 ? p.s[0] + " – " + p.s[p.s.length - 1] : p.s[0]}</span>
+    <span class="ag">${p.ag ? p.ag : p.pers ? "Hecha a mano · con su nombre" : p.s.length > 1 ? p.s[0] + " – " + p.s[p.s.length - 1] : p.s[0]}</span>
     <button class="add" data-open="${p.id}">${p.pers ? "Personalizar" : "Elegir talla"}</button></div></article>`).join("");
   document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openQV(b.dataset.open, b)));
 }
@@ -762,7 +773,7 @@ function renderBag(){
 function buildMsg(){
   const name = $("#oName").value.trim(), del = document.querySelector("input[name=del]:checked").value;
   const addr = $("#oAddr").value.trim(), gift = $("#oGift").checked, note = $("#oNote").value.trim();
-  const lines = bag.map(i => { const p = byId(i.id); return `• ${i.q} × ${p.n} · ${i.name ? `nombre bordado: «${i.name}»` : tl(i.s)} · ${eur(p.p * i.q)}`; }).join("\n");
+  const lines = bag.map(i => { const p = byId(i.id); return `• ${i.q} × ${p.n} · ${i.name ? `${p.img && p.id.startsWith("mochila") ? "nombre bordado" : "nombre"}: «${i.name}»` : tl(i.s)} · ${eur(p.p * i.q)}`; }).join("\n");
   return `Hola ${NEGOCIO}, ${name ? `soy ${name}. Me` : "me"} gustaría reservar:\n${lines}\n\nTotal: ${eur(total())}\n` +
     `Entrega: ${del === "tienda" ? "recojo en tienda" : "envío a casa" + (addr ? ` (${addr})` : "")}` +
     (gift ? "\nEs para regalo, ¿me lo envolvéis?" : "") + (note ? `\nNota: ${note}` : "") + `\n\n¿Me confirmáis si está disponible? ¡Gracias!`;
@@ -784,14 +795,15 @@ function openQV(id, from){
   $("#qvPic").style.setProperty("--bg", p.bg); $("#qvPic").innerHTML = art(p);
   $("#qvPers").hidden = !p.pers; $("#qvName").value = ""; $("#qvS").hidden = !!p.pers; document.querySelector(".qv-body .lbl").hidden = !!p.pers;
   $("#qvAdd").textContent = p.pers ? "Añadir con su nombre" : "Añadir a la bolsa";
+  $("#qvPL").textContent = p.pl || "Nombre a bordar"; $("#qvPH").textContent = p.ph || "Hasta 14 letras. Te confirmamos el color del bordado por WhatsApp.";
   $("#qvCat").textContent = p.cat.map(c => CATS[c]).join(" · ");
   $("#qvT").textContent = p.n; $("#qvP").textContent = eur(p.p); $("#qvD").textContent = p.d; $("#qN").textContent = 1; $("#qvErr").textContent = "";
   $("#qvS").innerHTML = p.s.map(s => `<button aria-pressed="${s === size}">${s}</button>`).join("");
   $("#qvS").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { size = b.textContent; $("#qvErr").textContent = "";
     $("#qvS").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }));
   $("#qvHelp").href = wa(`Hola ${NEGOCIO}, me interesa «${p.n}». ¿Qué talla me recomendáis? El peque tiene … años y mide … cm.`);
-  $("#qvAsk").href = wa(p.pers ? `Hola ${NEGOCIO}, me interesa una mochila personalizada. ¿Qué telas y colores de bordado tenéis?` : `Hola ${NEGOCIO}, ¿tenéis «${p.n}» en otro color?`);
-  $("#qvAsk").textContent = p.pers ? "¿Quieres otra tela o color de bordado? Pregúntanos →" : "¿La quieres en otro color? Pregúntanos →";
+  $("#qvAsk").href = wa(p.pers ? `Hola ${NEGOCIO}, me interesa «${p.n}». ¿Qué telas y colores tenéis?` : `Hola ${NEGOCIO}, ¿tenéis «${p.n}» en otro color?`);
+  $("#qvAsk").textContent = p.pers ? "¿Otra tela o colores? Pregúntanos →" : "¿La quieres en otro color? Pregúntanos →";
   $("#qv").hidden = false; document.documentElement.classList.add("lock");
   setTimeout(() => $("#qv .x").focus(), 50);
 }
@@ -802,8 +814,8 @@ $("#qPlus").addEventListener("click", () => { qty = Math.min(9, qty + 1); $("#qN
 $("#qvAdd").addEventListener("click", () => {
   if (!size){ $("#qvErr").textContent = "Elige una talla primero"; const s = $("#qvS"); s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake"); return; }
   let name = "";
-  if (cur.pers){ name = $("#qvName").value.trim(); if (!name){ $("#qvErr").textContent = "Escribe el nombre que quieres bordar"; $("#qvName").focus(); return; } }
-  addToBag(cur.id, size, qty, name); fly($("#qvAdd")); closeQV(); toast(cur.pers ? `Mochila con «${name}» añadida a tu bolsa` : `${cur.n} (${size}) añadido a tu bolsa`);
+  if (cur.pers){ name = $("#qvName").value.trim(); if (!name){ $("#qvErr").textContent = "Escribe el nombre que quieres poner"; $("#qvName").focus(); return; } }
+  addToBag(cur.id, size, qty, name); fly($("#qvAdd")); closeQV(); toast(cur.pers ? `Añadido a tu bolsa con el nombre «${name}»` : `${cur.n} (${size}) añadido a tu bolsa`);
 });
 
 /* ---------- Panel de la bolsa ---------- */
