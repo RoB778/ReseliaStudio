@@ -20,6 +20,7 @@
   --ease:cubic-bezier(.22,1,.36,1);--r:26px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html.lock{overflow:hidden}
 body{margin:0;font:400 16.5px/1.6 var(--sans);color:var(--ink);background:var(--cream);overflow-x:hidden}
@@ -127,6 +128,17 @@ section{padding:96px 0}
 .card{opacity:0;animation:up .7s var(--ease) forwards;animation-delay:calc(var(--i) * 55ms)}
 .pic{position:relative;display:block;width:100%;aspect-ratio:1/1.08;padding:0;border:0;border-radius:var(--r);background:var(--bg);overflow:hidden}
 .pic svg{width:86%;margin:7% auto 0;transition:transform .7s var(--ease)}
+.pic img.ph{width:72%;height:78%;object-fit:contain;margin:13% auto 0;filter:drop-shadow(0 14px 14px rgba(23,48,94,.18));transition:transform .7s var(--ease)}
+.card:hover .pic img.ph{transform:translateY(-6px) rotate(-2deg) scale(1.03)}
+.qv-pic img.ph{width:100%;max-width:330px;max-height:52vh;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(23,48,94,.2))}
+.it .th img.ph{width:80%;height:80%;object-fit:contain}
+.cat-c img.ph{position:absolute;right:-4%;bottom:-4%;width:66%;height:72%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 10px 10px rgba(23,48,94,.18));transition:transform .6s var(--ease)}
+.cat-c:hover img.ph{transform:rotate(-6deg) scale(1.05)}
+.pers{margin:-4px 0 20px}
+.pers input{width:100%;min-height:50px;padding:12px 16px;border:2px solid var(--line);border-radius:16px;font:700 17px var(--sans);color:var(--ink)}
+.pers input:focus{outline:none;border-color:var(--blue-2)}
+.pers small{display:block;margin-top:6px;font-size:13px;color:var(--muted);font-weight:700}
+.pic .tag.alt{background:var(--sun);color:var(--ink)}
 .card:hover .pic svg{transform:translateY(-6px) rotate(-3deg) scale(1.04)}
 .pic .tag{position:absolute;top:14px;left:14px;padding:7px 12px;border-radius:999px;background:#fff;font:800 11.5px/1 var(--sans);letter-spacing:.04em;color:var(--blue);box-shadow:0 6px 14px -8px rgba(23,48,94,.35)}
 .pic .quick{position:absolute;left:12px;right:12px;bottom:12px;padding:12px;border-radius:16px;background:rgba(23,48,94,.92);color:#fff;font:600 14.5px/1 var(--display);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s var(--ease)}
@@ -305,6 +317,7 @@ footer .wrap.mw{display:block}
   @keyframes sheet{from{transform:translateY(100%)}}
   .qv-pic{padding:18px}
   .qv-pic svg{max-width:230px}
+  .qv-pic img.ph{max-height:30vh}
   .qv-body{padding:24px 22px calc(26px + env(safe-area-inset-bottom))}
   .qv-body h3{font-size:28px}
 }
@@ -415,7 +428,7 @@ footer .wrap.mw{display:block}
       </label>
     </div>
     <div class="grid" id="grid" aria-live="polite"></div>
-    <p class="note-demo">Ilustraciones y precios de ejemplo. Aquí irán las fotos y precios reales de la tienda.</p>
+    <p class="note-demo">Precios de ejemplo. Las mochilas son fotos reales del taller; el resto son ilustraciones que se sustituirán por fotos de la tienda.</p>
   </div>
 </section>
 
@@ -503,6 +516,7 @@ footer .wrap.mw{display:block}
       <p class="desc" id="qvD"></p>
       <p class="lbl"><span>Talla</span><a id="qvHelp" target="_blank" rel="noopener">¿Qué talla elijo?</a></p>
       <div class="sizes" id="qvS"></div>
+      <div class="pers" id="qvPers" hidden><p class="lbl"><span>Nombre a bordar</span></p><input id="qvName" maxlength="14" placeholder="Ej.: Lucía" autocomplete="off"><small>Hasta 14 letras. Te confirmamos el color del bordado por WhatsApp.</small></div>
       <p class="err" id="qvErr" role="alert"></p>
       <div class="buy">
         <div class="qty" aria-label="Cantidad"><button id="qMinus" aria-label="Quitar una">−</button><span id="qN">1</span><button id="qPlus" aria-label="Añadir una">+</button></div>
@@ -624,6 +638,7 @@ function garment(t, c, shadow = true){
   return defs + sh + s;
 }
 const svg = (inner, vb = "0 0 200 200") => `<svg viewBox="${vb}" aria-hidden="true" focusable="false">${inner}</svg>`;
+const art = (p, shadow = true) => p.img ? `<img class="ph" src="${p.img}" alt="${p.n}" loading="lazy" decoding="async">` : svg(garment(p.t, p.c, shadow));
 
 /* ---------- Datos (precios de ejemplo) ---------- */
 const CATS = {recien:"Recién nacido", bebe:"Bebé", nina:"Niña", nino:"Niño", acc:"Accesorios"};
@@ -639,6 +654,9 @@ const PRODUCTS = [
   {id:"patucos", n:"Patucos de lana", cat:["recien","acc"], d:"Patucos tejidos con lazo, suaves y calentitos. Un regalo de nacimiento que siempre acierta.", p:11.9, t:"booties", c:{b:"#CFE3F8",k:"#4F7FC0",b2:"#E6F0FC",pat:"rib",pc:"#fff",a:"#FFD36E"}, bg:"#F0F6FD", s:["0-6 m"]},
   {id:"baberos", n:"Baberos muselina (2)", cat:["recien","acc"], d:"Pack de dos baberos de muselina de algodón, absorbentes y con cierre de corchete.", p:8.9, t:"bib", c:{b:"#A9CBF0",k:"#3E6FB8",pat:"stars",pc:"#fff"}, bg:"#EAF3FD", s:["Talla única"]},
   {id:"conjunto-verano", n:"Conjunto Limón", cat:["nina","nino"], d:"Camiseta de cuadros vichy y pantalón corto a juego. Fresco para el buen tiempo.", p:19.9, t:"set", c:{b:"#FFE9A8",k:"#B8902A",pat:"check",pc:"#F2C14E",b2:"#8DB8EE"}, bg:"#FFF8E3", s:["2 años","3 años","4 años","5 años","6 años"]},
+  {id:"mochila-amarilla", n:"Mochila personalizada · Amarilla", cat:["acc"], d:"Mochila infantil hecha a mano en el taller, con el nombre bordado y bolsillo delantero de tela estampada. Ribete de zigzag a juego con el bordado.", p:29.9, img:"img/mochila-amarilla.webp", c:{b:"#F7D34A",b2:"#D3263A",b3:"#1E1E24"}, bg:"#FFF5D6", s:["Infantil"], tag:"Con su nombre", pers:true},
+  {id:"mochila-azul", n:"Mochila personalizada · Azul", cat:["acc"], d:"Mochila infantil hecha a mano con nombre bordado, bolsillo de tela azul con arcoíris y asas de tela a juego.", p:29.9, img:"img/mochila-azul.webp", c:{b:"#8CC9EC",b2:"#E6227E",b3:"#1E1E24"}, bg:"#E5F2FB", s:["Infantil"], tag:"Con su nombre", pers:true},
+  {id:"mochila-rosa", n:"Mochila personalizada · Rosa", cat:["acc"], d:"Mochila infantil hecha a mano con nombre bordado y bolsillo de tela rosa con corazones y flores.", p:29.9, img:"img/mochila-rosa.webp", c:{b:"#F2B8DA",b2:"#E6227E",b3:"#1E1E24"}, bg:"#FBEAF3", s:["Infantil"], tag:"Con su nombre", pers:true},
   {id:"calcetines", n:"Calcetines (3 pares)", cat:["acc","bebe","recien"], d:"Tres pares de calcetines de algodón con puño canalé y antideslizante en la planta.", p:7.9, t:"socks", c:{b:"#8DB8EE",b2:"#FFD36E",b3:"#F7C3CC",k:"#3E6FB8"}, bg:"#EEF5FD", s:["0-6 m","6-12 m","1-2 años","3-4 años"]}
 ];
 const byId = id => PRODUCTS.find(p => p.id === id);
@@ -676,10 +694,10 @@ const STRIP = ["Reserva por WhatsApp", "Pagas al recoger", "Te aconsejamos la ta
 $("#strip").innerHTML = [...STRIP, ...STRIP].map(t => `<span>${t}</span>`).join("");
 
 /* ---------- Categorías ---------- */
-const CAT_ART = {recien:["patucos","#EEF5FD"], bebe:["peto-osito","#FFF5DD"], nina:["vestido-margarita","#FDECEF"], nino:["sudadera-panda","#DCE8FA"], acc:["gorro-pompon","#E3EEFC"]};
+const CAT_ART = {recien:["patucos","#EEF5FD"], bebe:["peto-osito","#FFF5DD"], nina:["vestido-margarita","#FDECEF"], nino:["sudadera-panda","#DCE8FA"], acc:["mochila-azul","#E5F2FB"]};
 $("#cats").innerHTML = Object.entries(CATS).map(([k, v]) => { const p = byId(CAT_ART[k][0]);
   const n = PRODUCTS.filter(x => x.cat.includes(k)).length;
-  return `<button class="cat-c" style="--bg:${CAT_ART[k][1]}" data-cat="${k}"><span><b>${v}</b><br><small>${n} prendas</small></span>${svg(garment(p.t, p.c, false))}</button>`; }).join("");
+  return `<button class="cat-c" style="--bg:${CAT_ART[k][1]}" data-cat="${k}"><span><b>${v}</b><br><small>${n} ${k === "acc" ? "productos" : "prendas"}</small></span>${art(p, false)}</button>`; }).join("");
 document.querySelectorAll(".cat-c").forEach(b => b.addEventListener("click", () => { setFilter(b.dataset.cat); $("#catalogo").scrollIntoView({behavior:"smooth"}); }));
 
 /* ---------- Catálogo ---------- */
@@ -694,10 +712,10 @@ function renderGrid(){
   if (sort === "asc") list = [...list].sort((a, b) => a.p - b.p);
   if (sort === "desc") list = [...list].sort((a, b) => b.p - a.p);
   $("#grid").innerHTML = list.map((p, i) => `<article class="card" style="--i:${i}">
-    <button class="pic" style="--bg:${p.bg}" data-open="${p.id}" aria-label="Ver ${p.n}">${p.tag ? `<span class="tag">${p.tag}</span>` : ""}${svg(garment(p.t, p.c))}<span class="quick">Elegir talla</span></button>
+    <button class="pic" style="--bg:${p.bg}" data-open="${p.id}" aria-label="Ver ${p.n}">${p.tag ? `<span class="tag${p.pers ? " alt" : ""}">${p.tag}</span>` : ""}${art(p)}<span class="quick">${p.pers ? "Personalizar" : "Elegir talla"}</span></button>
     <div class="info"><h3>${p.n}</h3><div class="meta"><b>${eur(p.p)}</b><span class="sw">${swatches(p).map(c => `<i style="background:${c}"></i>`).join("")}</span></div>
-    <span class="ag">${p.s.length > 1 ? p.s[0] + " – " + p.s[p.s.length - 1] : p.s[0]}</span>
-    <button class="add" data-open="${p.id}">Elegir talla</button></div></article>`).join("");
+    <span class="ag">${p.pers ? "Hecha a mano · con su nombre" : p.s.length > 1 ? p.s[0] + " – " + p.s[p.s.length - 1] : p.s[0]}</span>
+    <button class="add" data-open="${p.id}">${p.pers ? "Personalizar" : "Elegir talla"}</button></div></article>`).join("");
   document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => openQV(b.dataset.open, b)));
 }
 function setFilter(f){ filter = f; renderChips(); renderGrid(); }
@@ -711,9 +729,9 @@ const save = () => { try { localStorage.setItem("pk-bag", JSON.stringify(bag)); 
 const count = () => bag.reduce((a, i) => a + i.q, 0);
 const total = () => bag.reduce((a, i) => a + byId(i.id).p * i.q, 0);
 
-function addToBag(id, size, q){
-  const it = bag.find(i => i.id === id && i.s === size);
-  it ? it.q += q : bag.push({id, s:size, q});
+function addToBag(id, size, q, name){
+  const it = bag.find(i => i.id === id && i.s === size && (i.name || "") === (name || ""));
+  it ? it.q += q : bag.push(name ? {id, s:size, q, name} : {id, s:size, q});
   save(); renderBag();
 }
 function renderBag(){
@@ -728,8 +746,8 @@ function renderBag(){
     $("#order").hidden = true;
   } else {
     $("#bagItems").innerHTML = bag.map((i, ix) => { const p = byId(i.id);
-      return `<div class="it"><div class="th" style="--bg:${p.bg}">${svg(garment(p.t, p.c, false))}</div>
-        <div><b>${p.n}</b><small>${tl(i.s).replace(/^t/, "T")}</small><div class="mini"><button data-q="${ix}" data-d="-1" aria-label="Quitar una">−</button><span>${i.q}</span><button data-q="${ix}" data-d="1" aria-label="Añadir una">+</button></div></div>
+      return `<div class="it"><div class="th" style="--bg:${p.bg}">${art(p, false)}</div>
+        <div><b>${p.n}</b><small>${i.name ? `Nombre: «${i.name}»` : tl(i.s).replace(/^t/, "T")}</small><div class="mini"><button data-q="${ix}" data-d="-1" aria-label="Quitar una">−</button><span>${i.q}</span><button data-q="${ix}" data-d="1" aria-label="Añadir una">+</button></div></div>
         <div class="r"><b>${eur(p.p * i.q)}</b><button class="rm" data-rm="${ix}">Quitar</button></div></div>`; }).join("") +
       `<div class="total"><span>Total<small>Pagas al recoger en tienda</small></span><span>${eur(total())}</span></div>`;
     $("#order").hidden = false;
@@ -744,7 +762,7 @@ function renderBag(){
 function buildMsg(){
   const name = $("#oName").value.trim(), del = document.querySelector("input[name=del]:checked").value;
   const addr = $("#oAddr").value.trim(), gift = $("#oGift").checked, note = $("#oNote").value.trim();
-  const lines = bag.map(i => { const p = byId(i.id); return `• ${i.q} × ${p.n} · ${tl(i.s)} · ${eur(p.p * i.q)}`; }).join("\n");
+  const lines = bag.map(i => { const p = byId(i.id); return `• ${i.q} × ${p.n} · ${i.name ? `nombre bordado: «${i.name}»` : tl(i.s)} · ${eur(p.p * i.q)}`; }).join("\n");
   return `Hola ${NEGOCIO}, ${name ? `soy ${name}. Me` : "me"} gustaría reservar:\n${lines}\n\nTotal: ${eur(total())}\n` +
     `Entrega: ${del === "tienda" ? "recojo en tienda" : "envío a casa" + (addr ? ` (${addr})` : "")}` +
     (gift ? "\nEs para regalo, ¿me lo envolvéis?" : "") + (note ? `\nNota: ${note}` : "") + `\n\n¿Me confirmáis si está disponible? ¡Gracias!`;
@@ -757,19 +775,23 @@ $("#oSend").addEventListener("click", e => {
   $("#fName").classList.remove("bad"); updateMsg();
 });
 $("#oName").addEventListener("input", () => $("#fName").classList.remove("bad"));
+$("#qvName").addEventListener("input", () => $("#qvErr").textContent = "");
 
 /* ---------- Vista rápida ---------- */
 let cur = null, size = null, qty = 1, lastFocus = null;
 function openQV(id, from){
   const p = byId(id); cur = p; qty = 1; size = p.s.length === 1 ? p.s[0] : null; lastFocus = from || null;
-  $("#qvPic").style.setProperty("--bg", p.bg); $("#qvPic").innerHTML = svg(garment(p.t, p.c));
+  $("#qvPic").style.setProperty("--bg", p.bg); $("#qvPic").innerHTML = art(p);
+  $("#qvPers").hidden = !p.pers; $("#qvName").value = ""; $("#qvS").hidden = !!p.pers; document.querySelector(".qv-body .lbl").hidden = !!p.pers;
+  $("#qvAdd").textContent = p.pers ? "Añadir con su nombre" : "Añadir a la bolsa";
   $("#qvCat").textContent = p.cat.map(c => CATS[c]).join(" · ");
   $("#qvT").textContent = p.n; $("#qvP").textContent = eur(p.p); $("#qvD").textContent = p.d; $("#qN").textContent = 1; $("#qvErr").textContent = "";
   $("#qvS").innerHTML = p.s.map(s => `<button aria-pressed="${s === size}">${s}</button>`).join("");
   $("#qvS").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { size = b.textContent; $("#qvErr").textContent = "";
     $("#qvS").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }));
   $("#qvHelp").href = wa(`Hola ${NEGOCIO}, me interesa «${p.n}». ¿Qué talla me recomendáis? El peque tiene … años y mide … cm.`);
-  $("#qvAsk").href = wa(`Hola ${NEGOCIO}, ¿tenéis «${p.n}» en otro color?`);
+  $("#qvAsk").href = wa(p.pers ? `Hola ${NEGOCIO}, me interesa una mochila personalizada. ¿Qué telas y colores de bordado tenéis?` : `Hola ${NEGOCIO}, ¿tenéis «${p.n}» en otro color?`);
+  $("#qvAsk").textContent = p.pers ? "¿Quieres otra tela o color de bordado? Pregúntanos →" : "¿La quieres en otro color? Pregúntanos →";
   $("#qv").hidden = false; document.documentElement.classList.add("lock");
   setTimeout(() => $("#qv .x").focus(), 50);
 }
@@ -779,7 +801,9 @@ $("#qMinus").addEventListener("click", () => { qty = Math.max(1, qty - 1); $("#q
 $("#qPlus").addEventListener("click", () => { qty = Math.min(9, qty + 1); $("#qN").textContent = qty; });
 $("#qvAdd").addEventListener("click", () => {
   if (!size){ $("#qvErr").textContent = "Elige una talla primero"; const s = $("#qvS"); s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake"); return; }
-  addToBag(cur.id, size, qty); fly($("#qvAdd")); closeQV(); toast(`${cur.n} (${size}) añadido a tu bolsa`);
+  let name = "";
+  if (cur.pers){ name = $("#qvName").value.trim(); if (!name){ $("#qvErr").textContent = "Escribe el nombre que quieres bordar"; $("#qvName").focus(); return; } }
+  addToBag(cur.id, size, qty, name); fly($("#qvAdd")); closeQV(); toast(cur.pers ? `Mochila con «${name}» añadida a tu bolsa` : `${cur.n} (${size}) añadido a tu bolsa`);
 });
 
 /* ---------- Panel de la bolsa ---------- */
