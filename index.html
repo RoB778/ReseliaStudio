@@ -25,6 +25,13 @@
 <link rel="preload" as="image" type="image/webp" href="img/braseria-1024.webp" imagesrcset="img/braseria-640.webp 640w, img/braseria-1024.webp 1024w, img/braseria-1440.webp 1440w" imagesizes="(min-width: 1180px) 1110px, 100vw" fetchpriority="high">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+function rsLoadGTM(){gtag('consent','update',{analytics_storage:'granted'});if(window.__rsgtm)return;window.__rsgtm=1;
+dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-T5BB7W8X';document.head.appendChild(s);}
+try{if(localStorage.getItem('rs-cookies')==='si')rsLoadGTM()}catch(e){}
+</script>
+<script>
 (function(h){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!rm){h.classList.add('anim');try{if(!sessionStorage.getItem('rs-pre'))h.classList.add('pre')}catch(e){h.classList.add('pre')}
 setTimeout(function(){if(!h.classList.contains('gsap')){h.classList.remove('anim');h.classList.remove('pre')}},3000)}
@@ -242,6 +249,13 @@ html.anim [data-rv],html.anim [data-split]{visibility:hidden}
  .qa .pn p{padding-right:0}
 }
 @media (max-width:520px){.phone{right:-6px;width:30%}.base{margin:0 -12px}.price{font-size:56px}}
+
+/* aviso de cookies */
+.ckb{position:fixed;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);z-index:120;max-width:440px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 24px 60px -20px rgba(21,23,30,.35);font-size:14.5px;line-height:1.5}
+.ckb[hidden]{display:none}
+.ckb p{margin:0}.ckb a{color:var(--ink)}
+.ckb-b{display:flex;gap:10px;margin-top:16px}.ckb-b .btn{flex:1;min-height:46px;font-size:14.5px}
+@media (max-width:860px){.ckb{left:12px;right:12px;max-width:none;bottom:calc(86px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html.anim [data-rv],html.anim [data-split]{visibility:visible}}
 
 /* ===== v4: tarjetas apiladas ===== */
@@ -471,9 +485,18 @@ a.wcard:hover .glw img{transform:scale(1.03)}
 <span class="logo" style="font-size:18px"><svg class="lm" viewBox="0 0 100 100" aria-hidden="true"><rect x="1.5" y="1.5" width="97" height="97" rx="26" fill="#1A2238" stroke="#AEB8F5" stroke-opacity=".35" stroke-width="3"/><path d="M33 74V27H52a15.5 15.5 0 0 1 0 31H33" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 58 67 75" fill="none" stroke="#AEB8F5" stroke-width="9" stroke-linecap="round"/><path d="M77 14Q77 25 88 25Q77 25 77 36Q77 25 66 25Q77 25 77 14Z" fill="#AEB8F5"/></svg><span>Reselia <span class="serif" style="font-size:20px">Studio</span></span></span>
 <span>Diseño web y reputación online en Andalucía. Parte del ecosistema <a href="https://reselia.es/" target="_blank" rel="noopener" style="color:var(--ink)">Reselia ↗</a></span>
 <span class="cities-ft">Diseño web en <a href="diseno-web-almeria.html">Almería</a>, <a href="diseno-web-cadiz.html">Cádiz</a>, <a href="diseno-web-cordoba.html">Córdoba</a>, <a href="diseno-web-granada.html">Granada</a>, <a href="diseno-web-huelva.html">Huelva</a>, <a href="diseno-web-jaen.html">Jaén</a>, <a href="diseno-web-malaga.html">Málaga</a>, <a href="diseno-web-sevilla.html">Sevilla</a></span>
-<span class="links"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></span>
+<span class="links"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="#" data-ckopen>Configurar cookies</a></span>
 <span style="font-size:12px;opacity:.7">Foto de la demo de floristería: vultilion, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener" style="color:inherit">CC BY 2.0</a></span>
 </div></footer>
+<div class="ckb" id="ckban" role="dialog" aria-label="Aviso de cookies" hidden>
+<p>Usamos cookies de Google Analytics para saber cuántas personas visitan la web y qué páginas leen. Solo se activan si las aceptas. <a href="cookies.html">Más información</a></p>
+<div class="ckb-b"><button type="button" class="btn btn-dark" data-ck="no">Rechazar</button><button type="button" class="btn btn-dark" data-ck="si">Aceptar</button></div>
+</div>
+<script>(function(){var b=document.getElementById('ckban'),v=null;try{v=localStorage.getItem('rs-cookies')}catch(e){}
+if(!v)b.hidden=false;
+b.addEventListener('click',function(e){var k=e.target.getAttribute('data-ck');if(!k)return;try{localStorage.setItem('rs-cookies',k)}catch(x){}b.hidden=true;
+if(k==='si')rsLoadGTM();else gtag('consent','update',{analytics_storage:'denied'})});
+document.querySelectorAll('[data-ckopen]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();b.hidden=false})})})();</script>
 <div class="mbar" aria-label="Contacto rápido"><a href="#contacto">Pide presupuesto</a><a href="https://wa.me/34722180111?text=Hola%2C%20vengo%20de%20vuestra%20web.%20Tengo%20un%20negocio%20de%20%5Btipo%20de%20negocio%5D%20en%20%5Blocalidad%5D%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n%20para%20hacer%20mi%20web." target="_blank" rel="noopener">WhatsApp</a></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
